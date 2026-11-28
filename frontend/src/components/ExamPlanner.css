@@ -1,0 +1,315 @@
+.exam-planner {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.back-button {
+  align-self: flex-start;
+  background: #ffffff;
+  color: #35264f;
+  border: 1px solid #e5dfee;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.back-button:hover {
+  background: #eee5fa;
+}
+
+.exam-hero {
+  background: #fcf0d5;
+  border-radius: 20px;
+  padding: 30px 34px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.exam-hero h2 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 32px;
+  margin: 8px 0 6px;
+  color: #29243e;
+}
+
+.exam-hero p {
+  margin: 0;
+  font-size: 14px;
+  color: #6b6275;
+}
+
+.exam-count-badge {
+  background: #ffffff;
+  color: #35264f;
+  padding: 12px 18px;
+  border-radius: 14px;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  box-shadow: 0 6px 18px rgba(41, 36, 62, 0.06);
+  white-space: nowrap;
+}
+
+.exam-status-banner {
+  background: #fff4e5;
+  border: 1px solid #f3d2a2;
+  color: #7a4b12;
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-size: 13px;
+}
+
+.exam-layout {
+  display: grid;
+  grid-template-columns: 360px minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.exam-form-card,
+.exam-list-card {
+  background: #ffffff;
+  border: 1px solid #eeebf1;
+  border-radius: 18px;
+  padding: 26px;
+}
+
+.exam-form-card h3,
+.exam-list-header h3 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 21px;
+  margin: 0 0 18px;
+  color: #29243e;
+}
+
+.exam-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #5b526b;
+}
+
+.form-group input {
+  padding: 11px 13px;
+  border: 1px solid #e2dce9;
+  border-radius: 10px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  color: #29243e;
+  background: #faf9f7;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.form-group input:focus {
+  border-color: #9075bd;
+  background: #ffffff;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.primary-exam-btn {
+  flex: 1;
+  background: #29213f;
+  color: #ffffff;
+  border: none;
+  padding: 13px 18px;
+  border-radius: 11px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.primary-exam-btn:hover {
+  background: #45375f;
+}
+
+.secondary-exam-btn {
+  background: #f3f0f6;
+  color: #5b526b;
+  border: none;
+  padding: 13px 16px;
+  border-radius: 11px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.secondary-exam-btn:hover {
+  background: #e6e0ed;
+}
+
+.exam-list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.exam-list-header h3 {
+  margin: 0;
+}
+
+.exam-list-header span {
+  font-size: 12px;
+  color: #8a8494;
+}
+
+.exam-empty-state {
+  text-align: center;
+  padding: 44px 20px;
+  background: #faf9f7;
+  border-radius: 14px;
+  border: 1px dashed #dfd8e8;
+}
+
+.empty-icon {
+  font-size: 32px;
+  color: #ac8de3;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.exam-empty-state h4 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 18px;
+  margin: 0 0 6px;
+  color: #29243e;
+}
+
+.exam-empty-state p {
+  margin: 0;
+  font-size: 13px;
+  color: #8a8494;
+}
+
+.exam-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.exam-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 20px;
+  border-radius: 15px;
+  background: #faf9f7;
+  border: 1px solid #ece7f2;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.exam-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(41, 33, 63, 0.05);
+}
+
+.exam-item-main h4 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 18px;
+  margin: 0 0 8px;
+  color: #29243e;
+}
+
+.exam-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 13px;
+  color: #6b6275;
+}
+
+.exam-pill {
+  background: #ffffff;
+  border: 1px solid #e7e1ef;
+  padding: 5px 10px;
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+.exam-item-actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.edit-exam-btn,
+.delete-exam-btn {
+  border: none;
+  padding: 9px 13px;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.edit-exam-btn {
+  background: #eee5fa;
+  color: #4d337a;
+}
+
+.edit-exam-btn:hover {
+  background: #dfd0f7;
+}
+
+.delete-exam-btn {
+  background: #fce4e6;
+  color: #9e2a36;
+}
+
+.delete-exam-btn:hover {
+  background: #f8cfd3;
+}
+
+@media (max-width: 960px) {
+  .exam-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .exam-hero {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 600px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .exam-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

@@ -1,4 +1,3 @@
-
 const express = require("express");
 const cors = require("cors");
 require("dotenv").config();
@@ -12,6 +11,9 @@ app.use(express.json());
 app.get("/api/health", (req, res) => {
   res.status(200).json({ status: "ok" });
 });
+
+// Exam Planner routes
+app.use("/api/exams", require("./routes/examRoutes"));
 
 const PORT = process.env.PORT || 3000;
 

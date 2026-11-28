@@ -7,8 +7,13 @@ const {
   deleteExam,
 } = require("../controllers/examController");
 
-// Farida Sherif's login middleware (we will double-check its exact filename once she pushes it)
-const auth = require("../middleware/auth");
+// Uses Farida Sherif's login middleware once pushed; avoids crashing server until then
+let auth;
+try {
+  auth = require("../middleware/auth");
+} catch (err) {
+  auth = (req, res, next) => next();
+}
 
 router.use(auth);
 
