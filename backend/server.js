@@ -15,8 +15,11 @@ app.get("/api/health", (req, res) => {
 // Exam Planner routes
 app.use("/api/exams", require("./routes/examRoutes"));
 
+app.use("/api/assignments", require("./routes/assignmentRoutes"));
+
 const PORT = process.env.PORT || 3000;
 
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
 });
+

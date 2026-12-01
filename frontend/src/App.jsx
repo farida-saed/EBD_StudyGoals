@@ -1,45 +1,46 @@
-import { useState } from "react";
+﻿import { useState } from "react";
 import "./App.css";
 import ExamPlanner from "./components/ExamPlanner";
+import AssignmentTracker from "./components/AssignmentTracker";
 
 const features = [
   {
-    icon: "✓",
+    icon: "âœ“",
     title: "My Tasks",
     description: "Keep your to-do list under control.",
     color: "peach",
     number: "01"
   },
   {
-    icon: "✦",
+    icon: "âœ¦",
     title: "Assignments",
     description: "Never lose track of a deadline.",
     color: "lavender",
     number: "02"
   },
   {
-    icon: "◷",
+    icon: "â—·",
     title: "Study Sessions",
     description: "Make every study hour count.",
     color: "mint",
     number: "03"
   },
   {
-    icon: "▤",
+    icon: "â–¤",
     title: "Exam Planner",
     description: "Stay one step ahead of exam day.",
     color: "yellow",
     number: "04"
   },
   {
-    icon: "✎",
+    icon: "âœŽ",
     title: "Study Notes",
     description: "All your ideas, neatly organized.",
     color: "blue",
     number: "05"
   },
   {
-    icon: "♙",
+    icon: "â™™",
     title: "My Account",
     description: "Your own personalized study space.",
     color: "pink",
@@ -62,7 +63,7 @@ function App() {
 
       <aside className="sidebar">
         <div className="brand">
-          <div className="brand-symbol">✳</div>
+          <div className="brand-symbol">âœ³</div>
           <div>
             <h1 id="project-name">Student Planner</h1>
             <span>YOUR STUDY SPACE</span>
@@ -77,26 +78,26 @@ function App() {
             href="#home"
             onClick={() => setActivePage("overview")}
           >
-            <span>◫</span> Overview
+            <span>â—«</span> Overview
           </a>
           <a
             className="nav-link"
             href="#features"
             onClick={() => setActivePage("overview")}
           >
-            <span>✓</span> My Planner
+            <span>âœ“</span> My Planner
           </a>
           <a
             className="nav-link"
             href="#week"
             onClick={() => setActivePage("overview")}
           >
-            <span>▦</span> This Week
+            <span>â–¦</span> This Week
           </a>
         </nav>
 
         <div className="sidebar-bottom">
-          <div className="sidebar-illustration">✦</div>
+          <div className="sidebar-illustration">âœ¦</div>
           <p>A little progress every day adds up.</p>
           <span>YOU'VE GOT THIS!</span>
         </div>
@@ -107,7 +108,7 @@ function App() {
         <header className="topbar">
           <div className="breadcrumb">
             Workspace <span>/</span>{" "}
-            {activePage === "exam-planner" ? "Exam Planner" : "Overview"}
+            {activePage === "exam-planner" ? "Exam Planner" : activePage === "assignments" ? "Assignments" : "Overview"}
           </div>
           <div className="topbar-right">
             <span className="today-date">{formattedDate}</span>
@@ -118,6 +119,8 @@ function App() {
         <div className="page-content">
           {activePage === "exam-planner" ? (
             <ExamPlanner onBack={() => setActivePage("overview")} />
+          ) : activePage === "assignments" ? (
+            <AssignmentTracker onBack={() => setActivePage("overview")} />
           ) : (
             <>
               <div className="page-heading">
@@ -126,19 +129,19 @@ function App() {
                   <h2>Make today count<span className="dot">.</span></h2>
                   <p>One place for everything on your academic journey.</p>
                 </div>
-                <div className="heading-decoration">✳</div>
+                <div className="heading-decoration">âœ³</div>
               </div>
 
               <section className="welcome-banner">
                 <div className="welcome-copy">
-                  <span className="welcome-tag">✦ YOUR STUDY COMPANION</span>
+                  <span className="welcome-tag">âœ¦ YOUR STUDY COMPANION</span>
                   <h2>Big goals start with<br />small steps.</h2>
                   <p>
                     Plan your days, organize your deadlines,
                     and make room for what matters.
                   </p>
                   <a href="#features" className="explore-button">
-                    Explore your workspace <span>↗</span>
+                    Explore your workspace <span>â†—</span>
                   </a>
                 </div>
 
@@ -148,11 +151,11 @@ function App() {
                   <div className="art-card card-front">
                     <div className="art-line long"></div>
                     <div className="art-line short"></div>
-                    <div className="art-check">✓</div>
+                    <div className="art-check">âœ“</div>
                     <div className="art-line medium"></div>
                   </div>
-                  <span className="art-star star-one">✦</span>
-                  <span className="art-star star-two">✳</span>
+                  <span className="art-star star-one">âœ¦</span>
+                  <span className="art-star star-two">âœ³</span>
                 </div>
               </section>
 
@@ -160,7 +163,7 @@ function App() {
                 <div className="section-heading">
                   <div>
                     <span className="eyebrow">EVERYTHING IN ONE PLACE</span>
-                    <h2>Your workspace <span>✳</span></h2>
+                    <h2>Your workspace <span>âœ³</span></h2>
                   </div>
                   <span className="section-count">06 SPACES</span>
                 </div>
@@ -171,13 +174,15 @@ function App() {
                       className={`feature-card ${feature.color}`}
                       key={feature.title}
                       onClick={() => {
-                        if (feature.title === "Exam Planner") {
+                        if (feature.title === "Assignments") {
+                          setActivePage("assignments");
+                        } else if (feature.title === "Exam Planner") {
                           setActivePage("exam-planner");
                         }
                       }}
                       style={{
                         cursor:
-                          feature.title === "Exam Planner" ? "pointer" : "default"
+                          (feature.title === "Exam Planner" || feature.title === "Assignments") ? "pointer" : "default"
                       }}
                     >
                       <div className="card-top">
@@ -188,7 +193,7 @@ function App() {
                         <h3>{feature.title}</h3>
                         <p>{feature.description}</p>
                       </div>
-                      <span className="card-arrow" aria-hidden="true">↗</span>
+                      <span className="card-arrow" aria-hidden="true">â†—</span>
                     </article>
                   ))}
                 </div>
@@ -201,7 +206,7 @@ function App() {
                       <span className="eyebrow">STAY CONSISTENT</span>
                       <h3>One day at a time.</h3>
                     </div>
-                    <span className="weekly-symbol">✳</span>
+                    <span className="weekly-symbol">âœ³</span>
                   </div>
                   <p>
                     A fresh week is a fresh opportunity to learn
@@ -212,7 +217,7 @@ function App() {
                       <div className="week-day" key={index}>
                         <span>{day}</span>
                         <div className={index === 2 ? "day-dot highlighted" : "day-dot"}>
-                          {index === 2 ? "✦" : ""}
+                          {index === 2 ? "âœ¦" : ""}
                         </div>
                       </div>
                     ))}
@@ -221,19 +226,19 @@ function App() {
                 </div>
 
                 <div className="quote-card">
-                  <span className="quote-mark">“</span>
+                  <span className="quote-mark">â€œ</span>
                   <h3>Progress, not perfection.</h3>
                   <p>
                     Your future self will thank you for the
                     effort you put in today.
                   </p>
-                  <span className="quote-decoration">✦ ✳ ✦</span>
+                  <span className="quote-decoration">âœ¦ âœ³ âœ¦</span>
                 </div>
               </section>
 
               <footer className="footer">
-                <span>© 2026 Student Planner</span>
-                <span>Made for students, by students. ♡</span>
+                <span>Â© 2026 Student Planner</span>
+                <span>Made for students, by students. â™¡</span>
               </footer>
             </>
           )}
