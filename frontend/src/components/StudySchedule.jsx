@@ -1,0 +1,392 @@
+import { useState } from "react";
+import "./StudySchedule.css";
+
+const emptyForm = {
+  subject: "",
+  date: "",
+  startTime: "",
+  endTime: "",
+  notes: "",
+};
+
+export default function StudySchedule({ onBack }) {
+  const [sessions, setSessions] = useState([]);
+  const [editingId, setEditingId] = useState(null);
+  const [form, setForm] = useState({ ...emptyForm });
+
+  const handleChange = (event) => {
+    const { name, value } = event.target;
+
+    setForm((previous) => ({
+      ...previous,
+      [name]: value,
+    }));
+  };
+
+  const resetForm = () => {
+    setForm({ ...emptyForm });
+    setEditingId(null);
+  };
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
+
+    if (
+      !form.subject.trim() ||
+      !form.date ||
+      !form.startTime ||
+      !form.endTime
+    ) {
+      alert("Please complete all required fields.");
+      return;
+    }
+
+    if (form.startTime >= form.endTime) {
+      alert("End time must be after start time.");
+      return;
+    }
+
+    if (editingId !== null) {
+      setSessions((previous) =>
+        previous.map((session) =>
+          session.id === editingId
+            ? { ...session, ...form, subject: form.subject.trim() }
+            : session
+        )
+      );
+    } else {
+      const newSession = {
+        id: crypto.randomUUID(),
+        ...form,
+        subject: form.subject.trim(),
+        completed: false,
+      };
+
+      setSessions((previous) => [...previous, newSession]);
+    }
+
+    resetForm();
+  };
+
+  const handleEdit = (session) => {
+    setForm({
+      subject: session.subject,
+      date: session.date,
+      startTime: session.startTime,
+      endTime: session.endTime,
+      notes: session.notes,
+    });
+
+    setEditingId(session.id);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const handleDelete = (id) => {
+    setSessions((previous) =>
+      previous.filter((session) => session.id !== id)
+    );
+
+    if (editingId === id) {
+      resetForm();
+    }
+  };
+
+  const toggleCompleted = (id) => {
+    setSessions((previous) =>
+      previous.map((session) =>
+        session.id === id
+          ? { ...session, completed: !session.completed }
+          : session
+      )
+    );
+  };
+
+  const sortedSessions = [...sessions].sort((a, b) => {
+    const first = `${a.date} ${a.startTime}`;
+    const second = `${b.date} ${b.startTime}`;
+    return first.localeCompare(second);
+  });
+
+  const completedCount = sessions.filter(
+    (session) => session.completed
+  ).length;
+
+  const upcomingCount = sessions.length - completedCount;
+
+  return (
+    <div className="study-schedule">
+
+      {/* PAGE HEADER */}
+      <div className="study-header">
+        <div>
+          <span className="study-eyebrow">
+            YOUR PERSONAL STUDY PLANNER
+          </span>
+
+          <h1>
+            My Study Schedule
+            <span className="study-dot">.</span>
+          </h1>
+
+          <p>
+            Plan your study sessions, stay organized,
+            and make every hour count.
+          </p>
+        </div>
+
+        <button
+          type="button"
+          className="study-back-button"
+          onClick={onBack}
+        >
+          ← Back to Dashboard
+        </button>
+      </div>
+
+      {/* SUMMARY CARDS */}
+      <div className="study-stats">
+        <div className="study-stat-card">
+          <span>Total Sessions</span>
+          <strong>{sessions.length}</strong>
+          <p>Study sessions planned</p>
+        </div>
+
+        <div className="study-stat-card">
+          <span>Upcoming</span>
+          <strong>{upcomingCount}</strong>
+          <p>Sessions not yet completed</p>
+        </div>
+
+        <div className="study-stat-card">
+          <span>Completed</span>
+          <strong>{completedCount}</strong>
+          <p>Sessions marked as completed</p>
+        </div>
+      </div>
+
+      {/* STUDY SESSION FORM */}
+      <section className="study-form-card">
+        <div className="study-form-heading">
+          <div>
+            <span className="study-eyebrow">
+              PLAN YOUR TIME
+            </span>
+
+            <h2>
+              {editingId !== null
+                ? "Edit Study Session"
+                : "New Study Session"}
+            </h2>
+
+            <p>Set aside time to focus on what matters.</p>
+          </div>
+
+          <span className="study-form-badge">
+            STUDY PLANNER
+          </span>
+        </div>
+
+        <form
+          className="study-form"
+          onSubmit={handleSubmit}
+        >
+          <div className="study-field">
+            <label htmlFor="subject">Subject</label>
+
+            <input
+              id="subject"
+              name="subject"
+              type="text"
+              placeholder="e.g. Database Management"
+              value={form.subject}
+              onChange={handleChange}
+              required
+            />
+          </div>
+
+          <div className="study-field">
+            <label htmlFor="date">Date</label>
+
+            <input
+              id="date"
+              name="date"
+              type="date"
+              value={form.date}
+              onChange={handleChange}
+              required
+            />
+          </div>
+
+          <div className="study-field">
+            <label htmlFor="startTime">Start Time</label>
+
+            <input
+              id="startTime"
+              name="startTime"
+              type="time"
+              value={form.startTime}
+              onChange={handleChange}
+              required
+            />
+          </div>
+
+          <div className="study-field">
+            <label htmlFor="endTime">End Time</label>
+
+            <input
+              id="endTime"
+              name="endTime"
+              type="time"
+              value={form.endTime}
+              onChange={handleChange}
+              required
+            />
+          </div>
+
+          <div className="study-field study-field-full">
+            <label htmlFor="notes">
+              Study Notes (Optional)
+            </label>
+
+            <textarea
+              id="notes"
+              name="notes"
+              placeholder="What topics will you focus on?"
+              value={form.notes}
+              onChange={handleChange}
+              rows="3"
+            />
+          </div>
+
+          <div className="study-form-actions">
+            <button
+              type="submit"
+              className="study-primary-button"
+            >
+              {editingId !== null
+                ? "Save Changes"
+                : "+ Add Study Session"}
+            </button>
+
+            {editingId !== null && (
+              <button
+                type="button"
+                className="study-secondary-button"
+                onClick={resetForm}
+              >
+                Cancel Editing
+              </button>
+            )}
+          </div>
+        </form>
+      </section>
+
+      {/* STUDY SESSIONS LIST */}
+      <section className="study-sessions-section">
+        <div className="study-section-heading">
+          <div>
+            <span className="study-eyebrow">
+              YOUR STUDY PLAN
+            </span>
+
+            <h2>My Study Sessions</h2>
+          </div>
+
+          <span className="study-session-count">
+            {sessions.length} Sessions
+          </span>
+        </div>
+
+        {sortedSessions.length === 0 ? (
+          <div className="study-empty-state">
+            <div className="study-empty-icon">◷</div>
+
+            <h3>No study sessions yet</h3>
+
+            <p>
+              Your study journey starts here.
+              Add your first session above to get organized.
+            </p>
+          </div>
+        ) : (
+          <div className="study-session-list">
+            {sortedSessions.map((session) => (
+              <article
+                key={session.id}
+                className={`study-session-card ${
+                  session.completed ? "is-completed" : ""
+                }`}
+              >
+                <div className="study-session-main">
+                  <div className="study-session-icon">
+                    ◷
+                  </div>
+
+                  <div className="study-session-details">
+                    <h3>{session.subject}</h3>
+
+                    <div className="study-session-meta">
+                      <span>{session.date}</span>
+
+                      <span>
+                        {session.startTime} – {session.endTime}
+                      </span>
+                    </div>
+
+                    {session.notes && (
+                      <p className="study-session-notes">
+                        {session.notes}
+                      </p>
+                    )}
+                  </div>
+
+                  <span
+                    className={`study-status ${
+                      session.completed
+                        ? "completed"
+                        : "upcoming"
+                    }`}
+                  >
+                    {session.completed
+                      ? "Completed"
+                      : "Not Completed"}
+                  </span>
+                </div>
+
+                <div className="study-session-actions">
+                  <button
+                    type="button"
+                    className="study-complete-button"
+                    onClick={() =>
+                      toggleCompleted(session.id)
+                    }
+                  >
+                    {session.completed
+                      ? "Mark Incomplete"
+                      : "Mark Completed"}
+                  </button>
+
+                  <button
+                    type="button"
+                    className="study-edit-button"
+                    onClick={() => handleEdit(session)}
+                  >
+                    Edit
+                  </button>
+
+                  <button
+                    type="button"
+                    className="study-delete-button"
+                    onClick={() => handleDelete(session.id)}
+                  >
+                    Delete
+                  </button>
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
+      </section>
+    </div>
+  );
+}

@@ -14,6 +14,8 @@ app.get("/api/health", (req, res) => {
 
 // Exam Planner routes
 app.use("/api/exams", require("./routes/examRoutes"));
+// Study Schedule routes
+app.use("/api/study-sessions", require("./routes/studySessionRoutes"));
 
 const PORT = process.env.PORT || 3000;
 

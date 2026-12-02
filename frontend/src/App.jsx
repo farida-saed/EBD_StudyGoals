@@ -1,6 +1,7 @@
 import { useState } from "react";
 import "./App.css";
 import ExamPlanner from "./components/ExamPlanner";
+import StudySchedule from "./components/StudySchedule";
 
 const features = [
   {
@@ -117,8 +118,10 @@ function App() {
 
         <div className="page-content">
           {activePage === "exam-planner" ? (
-            <ExamPlanner onBack={() => setActivePage("overview")} />
-          ) : (
+  <ExamPlanner onBack={() => setActivePage("overview")} />
+) : activePage === "study-schedule" ? (
+  <StudySchedule onBack={() => setActivePage("overview")} />
+) : (
             <>
               <div className="page-heading">
                 <div>
@@ -171,14 +174,19 @@ function App() {
                       className={`feature-card ${feature.color}`}
                       key={feature.title}
                       onClick={() => {
-                        if (feature.title === "Exam Planner") {
-                          setActivePage("exam-planner");
-                        }
-                      }}
-                      style={{
-                        cursor:
-                          feature.title === "Exam Planner" ? "pointer" : "default"
-                      }}
+  if (feature.title === "Exam Planner") {
+    setActivePage("exam-planner");
+  } else if (feature.title === "Study Sessions") {
+    setActivePage("study-schedule");
+  }
+}}
+style={{
+  cursor:
+    feature.title === "Exam Planner" ||
+    feature.title === "Study Sessions"
+      ? "pointer"
+      : "default"
+}}
                     >
                       <div className="card-top">
                         <span className="feature-icon">{feature.icon}</span>
