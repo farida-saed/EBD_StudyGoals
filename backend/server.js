@@ -2,6 +2,11 @@ const express = require("express");
 const cors = require("cors");
 require("dotenv").config();
 
+const connectDB = require("./db");
+const authRoutes = require("./routes/authRoutes");
+const examRoutes = require("./routes/examRoutes");
+const studySessionRoutes = require("./routes/studySessionRoutes");
+
 const app = express();
 
 app.use(cors());
@@ -12,13 +17,20 @@ app.get("/api/health", (req, res) => {
   res.status(200).json({ status: "ok" });
 });
 
-// Exam Planner routes
-app.use("/api/exams", require("./routes/examRoutes"));
-// Study Schedule routes
-app.use("/api/study-sessions", require("./routes/studySessionRoutes"));
+// Authentication routes - Farida Sherif
+app.use("/api/auth", authRoutes);
 
+// Exam Planner routes - Judi
+app.use("/api/exams", examRoutes);
+
+// Study Schedule routes - Hala
+app.use("/api/study-sessions", studySessionRoutes);
+
+// Connect to MongoDB and start the server
 const PORT = process.env.PORT || 3000;
 
-app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
+connectDB().then(() => {
+  app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
+  });
 });
