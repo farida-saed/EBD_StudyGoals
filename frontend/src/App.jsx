@@ -2,7 +2,8 @@ import {
   BrowserRouter,
   Routes,
   Route,
-  Navigate
+  Navigate,
+  useNavigate
 } from "react-router-dom";
 
 import Home from "./pages/Home";
@@ -10,9 +11,20 @@ import Register from "./pages/Register";
 import Login from "./pages/Login";
 import Dashboard from "./pages/Dashboard";
 import ProtectedRoute from "./components/ProtectedRoute";
+import ExamPlanner from "./components/ExamPlanner";
 
 import "./App.css";
 import "./Auth.css";
+
+function ExamPlannerPage() {
+  const navigate = useNavigate();
+
+  return (
+    <ExamPlanner
+      onBack={() => navigate("/dashboard")}
+    />
+  );
+}
 
 function App() {
   return (
@@ -39,6 +51,15 @@ function App() {
           element={
             <ProtectedRoute>
               <Dashboard />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/exam-planner"
+          element={
+            <ProtectedRoute>
+              <ExamPlannerPage />
             </ProtectedRoute>
           }
         />

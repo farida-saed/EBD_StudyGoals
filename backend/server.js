@@ -4,6 +4,7 @@ require("dotenv").config();
 
 const connectDB = require("./db");
 const authRoutes = require("./routes/authRoutes");
+const examRoutes = require("./routes/examRoutes");
 
 const app = express();
 
@@ -18,6 +19,10 @@ app.get("/api/health", (req, res) => {
 // Authentication routes
 app.use("/api/auth", authRoutes);
 
+// Exam Planner routes
+app.use("/api/exams", examRoutes);
+
+// Connect to MongoDB and start the server
 const PORT = process.env.PORT || 3000;
 
 connectDB().then(() => {

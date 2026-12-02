@@ -1,16 +1,16 @@
 const express = require("express");
 const router = express.Router();
+
 const {
   getExams,
   createExam,
   updateExam,
-  deleteExam,
+  deleteExam
 } = require("../controllers/examController");
 
-// Farida Sherif's login middleware (we will double-check its exact filename once she pushes it)
-const auth = require("../middleware/auth");
+const protect = require("../middleware/authMiddleware");
 
-router.use(auth);
+router.use(protect);
 
 router.get("/", getExams);
 router.post("/", createExam);
