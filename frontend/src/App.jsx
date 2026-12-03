@@ -1,3 +1,4 @@
+
 import {
   BrowserRouter,
   Routes,
@@ -12,6 +13,7 @@ import Login from "./pages/Login";
 import Dashboard from "./pages/Dashboard";
 import ProtectedRoute from "./components/ProtectedRoute";
 import ExamPlanner from "./components/ExamPlanner";
+import AssignmentTracker from "./components/AssignmentTracker";
 
 import "./App.css";
 import "./Auth.css";
@@ -26,25 +28,25 @@ function ExamPlannerPage() {
   );
 }
 
+function AssignmentTrackerPage() {
+  const navigate = useNavigate();
+
+  return (
+    <AssignmentTracker
+      onBack={() => navigate("/dashboard")}
+    />
+  );
+}
+
 function App() {
   return (
     <BrowserRouter>
       <Routes>
+        <Route path="/" element={<Home />} />
 
-        <Route
-          path="/"
-          element={<Home />}
-        />
+        <Route path="/register" element={<Register />} />
 
-        <Route
-          path="/register"
-          element={<Register />}
-        />
-
-        <Route
-          path="/login"
-          element={<Login />}
-        />
+        <Route path="/login" element={<Login />} />
 
         <Route
           path="/dashboard"
@@ -65,10 +67,18 @@ function App() {
         />
 
         <Route
+          path="/assignments"
+          element={
+            <ProtectedRoute>
+              <AssignmentTrackerPage />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
           path="*"
           element={<Navigate to="/" replace />}
         />
-
       </Routes>
     </BrowserRouter>
   );
