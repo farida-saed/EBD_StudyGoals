@@ -1,10 +1,9 @@
-
 import {
   BrowserRouter,
   Routes,
   Route,
   Navigate,
-  useNavigate
+  useNavigate,
 } from "react-router-dom";
 
 import Home from "./pages/Home";
@@ -13,6 +12,7 @@ import Login from "./pages/Login";
 import Dashboard from "./pages/Dashboard";
 import ProtectedRoute from "./components/ProtectedRoute";
 import ExamPlanner from "./components/ExamPlanner";
+import StudySchedule from "./components/StudySchedule";
 import AssignmentTracker from "./components/AssignmentTracker";
 
 import "./App.css";
@@ -23,6 +23,16 @@ function ExamPlannerPage() {
 
   return (
     <ExamPlanner
+      onBack={() => navigate("/dashboard")}
+    />
+  );
+}
+
+function StudySchedulePage() {
+  const navigate = useNavigate();
+
+  return (
+    <StudySchedule
       onBack={() => navigate("/dashboard")}
     />
   );
@@ -42,6 +52,7 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
+
         <Route path="/" element={<Home />} />
 
         <Route path="/register" element={<Register />} />
@@ -67,6 +78,15 @@ function App() {
         />
 
         <Route
+          path="/study-schedule"
+          element={
+            <ProtectedRoute>
+              <StudySchedulePage />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
           path="/assignments"
           element={
             <ProtectedRoute>
@@ -79,6 +99,7 @@ function App() {
           path="*"
           element={<Navigate to="/" replace />}
         />
+
       </Routes>
     </BrowserRouter>
   );

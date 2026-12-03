@@ -6,6 +6,7 @@ require("dotenv").config();
 const connectDB = require("./db");
 const authRoutes = require("./routes/authRoutes");
 const examRoutes = require("./routes/examRoutes");
+const studySessionRoutes = require("./routes/studySessionRoutes");
 const assignmentRoutes = require("./routes/assignmentRoutes");
 
 const app = express();
@@ -18,12 +19,14 @@ app.get("/api/health", (req, res) => {
   res.status(200).json({ status: "ok" });
 });
 
-// Authentication routes
+// Authentication routes - Farida Sherif
 app.use("/api/auth", authRoutes);
 
-// Exam Planner routes
+// Exam Planner routes - Judi
 app.use("/api/exams", examRoutes);
 
+// Study Schedule routes - Hala
+app.use("/api/study-sessions", studySessionRoutes);
 // Assignment Tracker routes
 app.use("/api/assignments", assignmentRoutes);
 

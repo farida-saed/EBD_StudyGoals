@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import "../App.css";
 import "../Auth.css";
 
@@ -48,6 +48,25 @@ const features = [
 ];
 
 function Home({ user = null, onLogout }) {
+  const navigate = useNavigate();
+
+  const openFeature = (title) => {
+    if (!user) {
+      navigate("/login");
+      return;
+    }
+
+    if (title === "Study Sessions") {
+      navigate("/study-schedule");
+    } else if (title === "Exam Planner") {
+      navigate("/exam-planner");
+    } else if (title === "My Account") {
+      document.getElementById("account")?.scrollIntoView({ behavior: "smooth" });
+    } else {
+      window.alert(`${title} is not connected to a page yet.`);
+    }
+  };
+
   const today = new Date();
 
   const formattedDate = today.toLocaleDateString("en-US", {
@@ -260,15 +279,21 @@ function Home({ user = null, onLogout }) {
                 <article
                   className={`feature-card ${feature.color}`}
                   key={feature.title}
+                  role="button"
+                  tabIndex={0}
+                  aria-label={`Open ${feature.title}`}
+                  style={{ cursor: "pointer" }}
+                  onClick={() => openFeature(feature.title)}
+                  onKeyDown={(event) => {
+                    if (event.key === "Enter" || event.key === " ") {
+                      event.preventDefault();
+                      openFeature(feature.title);
+                    }
+                  }}
                 >
                   <div className="card-top">
-                    <span className="feature-icon">
-                      {feature.icon}
-                    </span>
-
-                    <span className="feature-number">
-                      {feature.number}
-                    </span>
+                    <span className="feature-icon">{feature.icon}</span>
+                    <span className="feature-number">{feature.number}</span>
                   </div>
 
                   <div>
@@ -276,37 +301,7 @@ function Home({ user = null, onLogout }) {
                     <p>{feature.description}</p>
                   </div>
 
-                  {!user ? (
-                    <Link
-                      to="/login"
-                      className="card-arrow"
-                      aria-label={`Log in to access ${feature.title}`}
-                    >
-                      ↗
-                    </Link>
-) : feature.title === "Exam Planner" ? (
-  <Link
-    to="/exam-planner"
-    className="card-arrow"
-    aria-label="Open Exam Planner"
-  >
-    ↗
-  </Link>
-) : feature.title === "My Account" ? (                    <a
-                      href="#account"
-                      className="card-arrow"
-                      aria-label="View your account"
-                    >
-                      ↗
-                    </a>
-                  ) : (
-                    <span
-                      className="card-arrow"
-                      aria-hidden="true"
-                    >
-                      ↗
-                    </span>
-                  )}
+                  <span className="card-arrow" aria-hidden="true">↗</span>
                 </article>
               ))}
 
