@@ -7,44 +7,23 @@ const {
   deleteStudySession,
 } = require("../controllers/studySessionController");
 
+const protect = require("../middleware/authMiddleware");
+
 const router = express.Router();
 
-// Authentication is required for all Study Schedule routes.
-// The team's authentication middleware will be connected here.
-router.use((req, res, next) => {
-  let authenticate;
+// Require login for all Study Schedule routes
+router.use(protect);
 
-  try {
-    authenticate = require("../middleware/auth");
-  } catch (error) {
-    if (error.code !== "MODULE_NOT_FOUND") {
-      return next(error);
-    }
-
-    return res.status(503).json({
-      message: "Authentication middleware is not configured yet",
-    });
-  }
-
-  if (typeof authenticate !== "function") {
-    return res.status(503).json({
-      message: "Authentication middleware is not configured correctly",
-    });
-  }
-
-  return authenticate(req, res, next);
-});
-
-// GET /api/study-sessions
+// Get all study sessions
 router.get("/", getStudySessions);
 
-// POST /api/study-sessions
+// Create a new study session
 router.post("/", createStudySession);
 
-// PUT /api/study-sessions/:id
+// Update a study session
 router.put("/:id", updateStudySession);
 
-// DELETE /api/study-sessions/:id
+// Delete a study session
 router.delete("/:id", deleteStudySession);
 
 module.exports = router;

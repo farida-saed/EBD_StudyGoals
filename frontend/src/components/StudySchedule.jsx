@@ -1,5 +1,7 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import "./StudySchedule.css";
+
+const API_URL = "http://localhost:3000/api/study-sessions";
 
 const emptyForm = {
   subject: "",
@@ -13,14 +15,49 @@ export default function StudySchedule({ onBack }) {
   const [sessions, setSessions] = useState([]);
   const [editingId, setEditingId] = useState(null);
   const [form, setForm] = useState({ ...emptyForm });
+  const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState("");
+
+  const request = async (path = "", options = {}) => {
+    const token = localStorage.getItem("token");
+    if (!token) throw new Error("Please log in to manage study sessions.");
+
+    const response = await fetch(`${API_URL}${path}`, {
+      ...options,
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+        ...options.headers,
+      },
+    });
+
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      throw new Error(data.message || `Request failed (${response.status}).`);
+    }
+    return data;
+  };
+
+  useEffect(() => {
+    let active = true;
+    const loadSessions = async () => {
+      try {
+        const data = await request();
+        if (active) setSessions(data);
+      } catch (err) {
+        if (active) setError(err.message);
+      } finally {
+        if (active) setLoading(false);
+      }
+    };
+    loadSessions();
+    return () => { active = false; };
+  }, []);
 
   const handleChange = (event) => {
     const { name, value } = event.target;
-
-    setForm((previous) => ({
-      ...previous,
-      [name]: value,
-    }));
+    setForm((previous) => ({ ...previous, [name]: value }));
   };
 
   const resetForm = () => {
@@ -28,44 +65,42 @@ export default function StudySchedule({ onBack }) {
     setEditingId(null);
   };
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
-
-    if (
-      !form.subject.trim() ||
-      !form.date ||
-      !form.startTime ||
-      !form.endTime
-    ) {
+    if (!form.subject.trim() || !form.date || !form.startTime || !form.endTime) {
       alert("Please complete all required fields.");
       return;
     }
-
     if (form.startTime >= form.endTime) {
       alert("End time must be after start time.");
       return;
     }
 
-    if (editingId !== null) {
-      setSessions((previous) =>
-        previous.map((session) =>
-          session.id === editingId
-            ? { ...session, ...form, subject: form.subject.trim() }
-            : session
-        )
-      );
-    } else {
-      const newSession = {
-        id: crypto.randomUUID(),
-        ...form,
-        subject: form.subject.trim(),
-        completed: false,
-      };
-
-      setSessions((previous) => [...previous, newSession]);
+    setSaving(true);
+    setError("");
+    const payload = { ...form, subject: form.subject.trim() };
+    try {
+      if (editingId !== null) {
+        const updated = await request(`/${editingId}`, {
+          method: "PUT",
+          body: JSON.stringify(payload),
+        });
+        setSessions((previous) => previous.map((session) =>
+          session._id === editingId ? updated : session
+        ));
+      } else {
+        const created = await request("", {
+          method: "POST",
+          body: JSON.stringify(payload),
+        });
+        setSessions((previous) => [...previous, created]);
+      }
+      resetForm();
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setSaving(false);
     }
-
-    resetForm();
   };
 
   const handleEdit = (session) => {
@@ -74,31 +109,44 @@ export default function StudySchedule({ onBack }) {
       date: session.date,
       startTime: session.startTime,
       endTime: session.endTime,
-      notes: session.notes,
+      notes: session.notes || "",
     });
-
-    setEditingId(session.id);
+    setEditingId(session._id);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  const handleDelete = (id) => {
-    setSessions((previous) =>
-      previous.filter((session) => session.id !== id)
-    );
-
-    if (editingId === id) {
-      resetForm();
+  const handleDelete = async (id) => {
+    setSaving(true);
+    setError("");
+    try {
+      await request(`/${id}`, { method: "DELETE" });
+      setSessions((previous) => previous.filter((session) => session._id !== id));
+      if (editingId === id) resetForm();
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setSaving(false);
     }
   };
 
-  const toggleCompleted = (id) => {
-    setSessions((previous) =>
-      previous.map((session) =>
-        session.id === id
-          ? { ...session, completed: !session.completed }
-          : session
-      )
-    );
+  const toggleCompleted = async (id) => {
+    const session = sessions.find((item) => item._id === id);
+    if (!session) return;
+    setSaving(true);
+    setError("");
+    try {
+      const updated = await request(`/${id}`, {
+        method: "PUT",
+        body: JSON.stringify({ completed: !session.completed }),
+      });
+      setSessions((previous) => previous.map((item) =>
+        item._id === id ? updated : item
+      ));
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setSaving(false);
+    }
   };
 
   const sortedSessions = [...sessions].sort((a, b) => {
@@ -115,6 +163,8 @@ export default function StudySchedule({ onBack }) {
 
   return (
     <div className="study-schedule">
+      {error && <p role="alert" style={{ color: "#b42318", padding: "12px" }}>{error}</p>}
+      {loading && <p role="status">Loading study sessions...</p>}
 
       {/* PAGE HEADER */}
       <div className="study-header">
@@ -262,6 +312,7 @@ export default function StudySchedule({ onBack }) {
             <button
               type="submit"
               className="study-primary-button"
+              disabled={saving || loading}
             >
               {editingId !== null
                 ? "Save Changes"
@@ -297,7 +348,7 @@ export default function StudySchedule({ onBack }) {
           </span>
         </div>
 
-        {sortedSessions.length === 0 ? (
+        {!loading && sortedSessions.length === 0 ? (
           <div className="study-empty-state">
             <div className="study-empty-icon">◷</div>
 
@@ -308,11 +359,11 @@ export default function StudySchedule({ onBack }) {
               Add your first session above to get organized.
             </p>
           </div>
-        ) : (
+        ) : !loading ? (
           <div className="study-session-list">
             {sortedSessions.map((session) => (
               <article
-                key={session.id}
+                key={session._id}
                 className={`study-session-card ${
                   session.completed ? "is-completed" : ""
                 }`}
@@ -357,8 +408,9 @@ export default function StudySchedule({ onBack }) {
                   <button
                     type="button"
                     className="study-complete-button"
+                    disabled={saving || loading}
                     onClick={() =>
-                      toggleCompleted(session.id)
+                      toggleCompleted(session._id)
                     }
                   >
                     {session.completed
@@ -369,6 +421,7 @@ export default function StudySchedule({ onBack }) {
                   <button
                     type="button"
                     className="study-edit-button"
+                    disabled={saving || loading}
                     onClick={() => handleEdit(session)}
                   >
                     Edit
@@ -377,7 +430,8 @@ export default function StudySchedule({ onBack }) {
                   <button
                     type="button"
                     className="study-delete-button"
-                    onClick={() => handleDelete(session.id)}
+                    disabled={saving || loading}
+                    onClick={() => handleDelete(session._id)}
                   >
                     Delete
                   </button>
@@ -385,7 +439,7 @@ export default function StudySchedule({ onBack }) {
               </article>
             ))}
           </div>
-        )}
+        ) : null}
       </section>
     </div>
   );
