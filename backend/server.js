@@ -1,4 +1,5 @@
 
+
 const express = require("express");
 const cors = require("cors");
 require("dotenv").config();
@@ -8,6 +9,7 @@ const authRoutes = require("./routes/authRoutes");
 const examRoutes = require("./routes/examRoutes");
 const studySessionRoutes = require("./routes/studySessionRoutes");
 const assignmentRoutes = require("./routes/assignmentRoutes");
+const taskRoutes = require("./routes/taskRoutes");
 
 const app = express();
 
@@ -27,8 +29,12 @@ app.use("/api/exams", examRoutes);
 
 // Study Schedule routes - Hala
 app.use("/api/study-sessions", studySessionRoutes);
+
 // Assignment Tracker routes
 app.use("/api/assignments", assignmentRoutes);
+
+// Task Management routes - Farida Abougabal
+app.use("/api/tasks", taskRoutes);
 
 // Connect to MongoDB and start the server
 const PORT = process.env.PORT || 3000;
