@@ -284,7 +284,15 @@ function Home({ user = null, onLogout }) {
                     >
                       ↗
                     </Link>
-) : feature.title === "Exam Planner" ? (
+                  ) : feature.title === "Assignments" ? (
+                    <Link
+                      to="/assignments"
+                      className="card-arrow"
+                      aria-label="Open Assignment Tracker"
+                    >
+                      ↗
+                    </Link>
+                  ) : feature.title === "Exam Planner" ? (
   <Link
     to="/exam-planner"
     className="card-arrow"
