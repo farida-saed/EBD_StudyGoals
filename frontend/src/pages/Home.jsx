@@ -303,7 +303,45 @@ function Home({ user = null, onLogout }) {
                     <p>{feature.description}</p>
                   </div>
 
-                  <span className="card-arrow" aria-hidden="true">â†—</span>
+                  {!user ? (
+                    <Link
+                      to="/login"
+                      className="card-arrow"
+                      aria-label={`Log in to access ${feature.title}`}
+                    >
+                      ↗
+                    </Link>
+                  ) : feature.title === "Assignments" ? (
+                    <Link
+                      to="/assignments"
+                      className="card-arrow"
+                      aria-label="Open Assignment Tracker"
+                    >
+                      ↗
+                    </Link>
+                  ) : feature.title === "Exam Planner" ? (
+  <Link
+    to="/exam-planner"
+    className="card-arrow"
+    aria-label="Open Exam Planner"
+  >
+    ↗
+  </Link>
+) : feature.title === "My Account" ? (                    <a
+                      href="#account"
+                      className="card-arrow"
+                      aria-label="View your account"
+                    >
+                      ↗
+                    </a>
+                  ) : (
+                    <span
+                      className="card-arrow"
+                      aria-hidden="true"
+                    >
+                      ↗
+                    </span>
+                  )}
                 </article>
               ))}
 
