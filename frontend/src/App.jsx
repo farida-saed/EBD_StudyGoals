@@ -1,23 +1,26 @@
-
 import {
   BrowserRouter,
   Routes,
   Route,
   Navigate,
-  useNavigate
+  useNavigate,
 } from "react-router-dom";
 
 import Home from "./pages/Home";
 import Register from "./pages/Register";
 import Login from "./pages/Login";
 import Dashboard from "./pages/Dashboard";
+
 import ProtectedRoute from "./components/ProtectedRoute";
 import ExamPlanner from "./components/ExamPlanner";
+import StudySchedule from "./components/StudySchedule";
 import AssignmentTracker from "./components/AssignmentTracker";
+import StudyNotes from "./components/StudyNotes";
 
 import "./App.css";
 import "./Auth.css";
 
+// Exam Planner - Judi
 function ExamPlannerPage() {
   const navigate = useNavigate();
 
@@ -28,6 +31,18 @@ function ExamPlannerPage() {
   );
 }
 
+// Study Schedule - Hala
+function StudySchedulePage() {
+  const navigate = useNavigate();
+
+  return (
+    <StudySchedule
+      onBack={() => navigate("/dashboard")}
+    />
+  );
+}
+
+// Assignment Tracker - Salma
 function AssignmentTrackerPage() {
   const navigate = useNavigate();
 
@@ -42,12 +57,17 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
+
+        {/* Homepage */}
         <Route path="/" element={<Home />} />
 
+        {/* Registration */}
         <Route path="/register" element={<Register />} />
 
+        {/* Login */}
         <Route path="/login" element={<Login />} />
 
+        {/* Dashboard */}
         <Route
           path="/dashboard"
           element={
@@ -57,6 +77,7 @@ function App() {
           }
         />
 
+        {/* Exam Planner - Judi */}
         <Route
           path="/exam-planner"
           element={
@@ -66,6 +87,17 @@ function App() {
           }
         />
 
+        {/* Study Schedule - Hala */}
+        <Route
+          path="/study-schedule"
+          element={
+            <ProtectedRoute>
+              <StudySchedulePage />
+            </ProtectedRoute>
+          }
+        />
+
+        {/* Assignment Tracker - Salma */}
         <Route
           path="/assignments"
           element={
@@ -75,10 +107,22 @@ function App() {
           }
         />
 
+        {/* Study Notes - Farah */}
+        <Route
+          path="/study-notes"
+          element={
+            <ProtectedRoute>
+              <StudyNotes />
+            </ProtectedRoute>
+          }
+        />
+
+        {/* Redirect unknown pages */}
         <Route
           path="*"
           element={<Navigate to="/" replace />}
         />
+
       </Routes>
     </BrowserRouter>
   );

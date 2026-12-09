@@ -1,45 +1,45 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import "../App.css";
 import "../Auth.css";
 
 const features = [
   {
-    icon: "✓",
+    icon: "âœ“",
     title: "My Tasks",
     description: "Keep your to-do list under control.",
     color: "peach",
     number: "01"
   },
   {
-    icon: "✦",
+    icon: "âœ¦",
     title: "Assignments",
     description: "Never lose track of a deadline.",
     color: "lavender",
     number: "02"
   },
   {
-    icon: "◷",
+    icon: "â—·",
     title: "Study Sessions",
     description: "Make every study hour count.",
     color: "mint",
     number: "03"
   },
   {
-    icon: "▤",
+    icon: "â–¤",
     title: "Exam Planner",
     description: "Stay one step ahead of exam day.",
     color: "yellow",
     number: "04"
   },
   {
-    icon: "✎",
+    icon: "âœŽ",
     title: "Study Notes",
     description: "All your ideas, neatly organized.",
     color: "blue",
     number: "05"
   },
   {
-    icon: "♙",
+    icon: "â™™",
     title: "My Account",
     description: "Your own personalized study space.",
     color: "pink",
@@ -48,6 +48,27 @@ const features = [
 ];
 
 function Home({ user = null, onLogout }) {
+  const navigate = useNavigate();
+
+  const openFeature = (title) => {
+    if (!user) {
+      navigate("/login");
+      return;
+    }
+
+    if (title === "Study Sessions") {
+      navigate("/study-schedule");
+    } else if (title === "Exam Planner") {
+      navigate("/exam-planner");
+    } else if (title === "Study Notes") {
+      navigate("/study-notes");
+    } else if (title === "My Account") {
+      document.getElementById("account")?.scrollIntoView({ behavior: "smooth" });
+    } else {
+      window.alert(`${title} is not connected to a page yet.`);
+    }
+  };
+
   const today = new Date();
 
   const formattedDate = today.toLocaleDateString("en-US", {
@@ -73,7 +94,7 @@ function Home({ user = null, onLogout }) {
 
       <aside className="sidebar">
         <div className="brand">
-          <div className="brand-symbol">✳</div>
+          <div className="brand-symbol">âœ³</div>
           <div>
             <h1 id="project-name">Student Planner</h1>
             <span>YOUR STUDY SPACE</span>
@@ -84,30 +105,30 @@ function Home({ user = null, onLogout }) {
 
         <nav className="navigation">
           <a className="nav-link active" href="#home">
-            <span>◫</span> Overview
+            <span>â—«</span> Overview
           </a>
 
           <a className="nav-link" href="#features">
-            <span>✓</span> My Planner
+            <span>âœ“</span> My Planner
           </a>
 
           <a className="nav-link" href="#week">
-            <span>▦</span> This Week
+            <span>â–¦</span> This Week
           </a>
 
           {user ? (
             <a className="nav-link" href="#account">
-              <span>♙</span> My Account
+              <span>â™™</span> My Account
             </a>
           ) : (
             <Link className="nav-link" to="/login">
-              <span>♙</span> Log in
+              <span>â™™</span> Log in
             </Link>
           )}
         </nav>
 
         <div className="sidebar-bottom">
-          <div className="sidebar-illustration">✦</div>
+          <div className="sidebar-illustration">âœ¦</div>
           <p>A little progress every day adds up.</p>
           <span>YOU'VE GOT THIS!</span>
         </div>
@@ -186,14 +207,14 @@ function Home({ user = null, onLogout }) {
               </p>
             </div>
 
-            <div className="heading-decoration">✳</div>
+            <div className="heading-decoration">âœ³</div>
           </div>
 
           <section className="welcome-banner">
             <div className="welcome-copy">
 
               <span className="welcome-tag">
-                ✦ YOUR STUDY COMPANION
+                âœ¦ YOUR STUDY COMPANION
               </span>
 
               <h2>
@@ -212,14 +233,14 @@ function Home({ user = null, onLogout }) {
                   href="#features"
                   className="explore-button"
                 >
-                  Explore your workspace <span>↗</span>
+                  Explore your workspace <span>â†—</span>
                 </a>
               ) : (
                 <Link
                   to="/register"
                   className="explore-button"
                 >
-                  Create your study space <span>↗</span>
+                  Create your study space <span>â†—</span>
                 </Link>
               )}
             </div>
@@ -231,12 +252,12 @@ function Home({ user = null, onLogout }) {
               <div className="art-card card-front">
                 <div className="art-line long"></div>
                 <div className="art-line short"></div>
-                <div className="art-check">✓</div>
+                <div className="art-check">âœ“</div>
                 <div className="art-line medium"></div>
               </div>
 
-              <span className="art-star star-one">✦</span>
-              <span className="art-star star-two">✳</span>
+              <span className="art-star star-one">âœ¦</span>
+              <span className="art-star star-two">âœ³</span>
             </div>
           </section>
 
@@ -248,7 +269,7 @@ function Home({ user = null, onLogout }) {
                   EVERYTHING IN ONE PLACE
                 </span>
 
-                <h2>Your workspace <span>✳</span></h2>
+                <h2>Your workspace <span>âœ³</span></h2>
               </div>
 
               <span className="section-count">06 SPACES</span>
@@ -260,15 +281,21 @@ function Home({ user = null, onLogout }) {
                 <article
                   className={`feature-card ${feature.color}`}
                   key={feature.title}
+                  role="button"
+                  tabIndex={0}
+                  aria-label={`Open ${feature.title}`}
+                  style={{ cursor: "pointer" }}
+                  onClick={() => openFeature(feature.title)}
+                  onKeyDown={(event) => {
+                    if (event.key === "Enter" || event.key === " ") {
+                      event.preventDefault();
+                      openFeature(feature.title);
+                    }
+                  }}
                 >
                   <div className="card-top">
-                    <span className="feature-icon">
-                      {feature.icon}
-                    </span>
-
-                    <span className="feature-number">
-                      {feature.number}
-                    </span>
+                    <span className="feature-icon">{feature.icon}</span>
+                    <span className="feature-number">{feature.number}</span>
                   </div>
 
                   <div>
@@ -333,7 +360,7 @@ function Home({ user = null, onLogout }) {
                   <h3>One day at a time.</h3>
                 </div>
 
-                <span className="weekly-symbol">✳</span>
+                <span className="weekly-symbol">âœ³</span>
               </div>
 
               <p>
@@ -355,7 +382,7 @@ function Home({ user = null, onLogout }) {
                             : "day-dot"
                         }
                       >
-                        {index === currentDay ? "✦" : ""}
+                        {index === currentDay ? "âœ¦" : ""}
                       </div>
                     </div>
                   )
@@ -369,7 +396,7 @@ function Home({ user = null, onLogout }) {
             </div>
 
             <div className="quote-card">
-              <span className="quote-mark">“</span>
+              <span className="quote-mark">â€œ</span>
 
               <h3>Progress, not perfection.</h3>
 
@@ -379,7 +406,7 @@ function Home({ user = null, onLogout }) {
               </p>
 
               <span className="quote-decoration">
-                ✦ ✳ ✦
+                âœ¦ âœ³ âœ¦
               </span>
             </div>
 
@@ -396,7 +423,7 @@ function Home({ user = null, onLogout }) {
                     YOUR PERSONAL SPACE
                   </span>
 
-                  <h2>My Account <span>✳</span></h2>
+                  <h2>My Account <span>âœ³</span></h2>
                 </div>
               </div>
 
@@ -445,8 +472,8 @@ function Home({ user = null, onLogout }) {
           )}
 
           <footer className="footer">
-            <span>© 2026 Student Planner</span>
-            <span>Made for students, by students. ♡</span>
+            <span>Â© 2026 Student Planner</span>
+            <span>Made for students, by students. â™¡</span>
           </footer>
 
         </div>
