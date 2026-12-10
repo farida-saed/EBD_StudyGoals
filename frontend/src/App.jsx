@@ -1,4 +1,4 @@
-import {
+﻿import {
   BrowserRouter,
   Routes,
   Route,
@@ -16,6 +16,7 @@ import ExamPlanner from "./components/ExamPlanner";
 import StudySchedule from "./components/StudySchedule";
 import AssignmentTracker from "./components/AssignmentTracker";
 import StudyNotes from "./components/StudyNotes";
+import TaskManager from "./components/TaskManager";
 
 import "./App.css";
 import "./Auth.css";
@@ -113,6 +114,15 @@ function App() {
           element={
             <ProtectedRoute>
               <StudyNotes />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/tasks"
+          element={
+            <ProtectedRoute>
+              <TaskManager />
             </ProtectedRoute>
           }
         />
