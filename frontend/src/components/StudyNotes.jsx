@@ -1,4 +1,6 @@
+
 import { useEffect, useState } from "react";
+import "./StudyNotes.css";
 
 const API_URL = "http://localhost:3000/api/study-notes";
 
@@ -47,7 +49,9 @@ function StudyNotes() {
     try {
       setError("");
 
-      const url = editingId ? `${API_URL}/${editingId}` : API_URL;
+      const url = editingId
+        ? `${API_URL}/${editingId}`
+        : API_URL;
 
       const response = await fetch(url, {
         method: editingId ? "PUT" : "POST",
@@ -86,6 +90,7 @@ function StudyNotes() {
     setTitle(note.title);
     setContent(note.content);
     setEditingId(note._id);
+    setError("");
   };
 
   const deleteNote = async (id) => {
@@ -119,92 +124,130 @@ function StudyNotes() {
     setTitle("");
     setContent("");
     setEditingId(null);
+    setError("");
   };
 
   return (
-    <div style={{ padding: "24px", maxWidth: "800px", margin: "auto" }}>
-      <h2>Study Notes</h2>
-      <p>Organize your study notes in one place.</p>
+    <main className="study-notes-page">
+
+      <a className="sn-back" href="/dashboard">
+        ← Back to Dashboard
+      </a>
+
+      <header className="sn-header">
+        <span className="sn-eyebrow">
+          YOUR PERSONAL STUDY SPACE
+        </span>
+
+        <h1>Study Notes</h1>
+
+        <p>All your ideas, neatly organized.</p>
+      </header>
 
       {error && (
-        <p style={{ color: "red" }}>{error}</p>
+        <div className="sn-error" role="alert">
+          {error}
+        </div>
       )}
 
-      <div style={{ marginBottom: "24px" }}>
+      <section className="sn-form">
+        <h2>
+          {editingId ? "Edit your note" : "Create a new note"}
+        </h2>
+
+        <label htmlFor="sn-title">Note Title</label>
+
         <input
+          id="sn-title"
           type="text"
-          placeholder="Note Title"
+          placeholder="Enter your note title"
           value={title}
           onChange={(e) => setTitle(e.target.value)}
-          style={{
-            width: "100%",
-            padding: "10px",
-            marginBottom: "10px",
-          }}
         />
 
+        <label htmlFor="sn-content">Note Content</label>
+
         <textarea
+          id="sn-content"
           placeholder="Write your notes here..."
           value={content}
           onChange={(e) => setContent(e.target.value)}
-          rows="6"
-          style={{
-            width: "100%",
-            padding: "10px",
-            marginBottom: "10px",
-          }}
+          rows={6}
         />
 
-        <button onClick={saveNote}>
-          {editingId ? "Update Note" : "Add Note"}
+        <button
+          type="button"
+          className="sn-primary"
+          onClick={saveNote}
+        >
+          {editingId ? "Update Note" : "Add Note ↗"}
         </button>
 
         {editingId && (
           <button
+            type="button"
+            className="sn-secondary"
             onClick={cancelEdit}
-            style={{ marginLeft: "10px" }}
           >
             Cancel
           </button>
         )}
-      </div>
+      </section>
 
-      <h3>My Notes</h3>
+      <section className="sn-saved">
+        <div className="sn-section-heading">
+          <h2>My Notes</h2>
+          <span>{notes.length} NOTES</span>
+        </div>
 
-      {loading ? (
-        <p>Loading notes...</p>
-      ) : notes.length === 0 ? (
-        <p>No notes added yet.</p>
-      ) : (
-        notes.map((note) => (
-          <div
-            key={note._id}
-            style={{
-              border: "1px solid #ddd",
-              borderRadius: "8px",
-              padding: "16px",
-              marginBottom: "12px",
-            }}
-          >
-            <h4>{note.title}</h4>
-            <p style={{ whiteSpace: "pre-wrap" }}>
-              {note.content}
-            </p>
-
-            <button onClick={() => editNote(note)}>
-              Edit
-            </button>
-
-            <button
-              onClick={() => deleteNote(note._id)}
-              style={{ marginLeft: "10px" }}
-            >
-              Delete
-            </button>
+        {loading ? (
+          <div className="sn-empty">
+            Loading notes...
           </div>
-        ))
-      )}
-    </div>
+        ) : notes.length === 0 ? (
+          <div className="sn-empty">
+            <h3>No notes added yet.</h3>
+            <p>Create your first study note.</p>
+          </div>
+        ) : (
+          <div className="sn-grid">
+            {notes.map((note) => (
+              <article
+                key={note._id}
+                className="sn-card"
+              >
+                <h3>{note.title}</h3>
+
+                <p>{note.content}</p>
+
+                <div className="sn-actions">
+                  <button
+                    type="button"
+                    className="sn-secondary"
+                    onClick={() => editNote(note)}
+                  >
+                    Edit
+                  </button>
+
+                  <button
+                    type="button"
+                    className="sn-delete"
+                    onClick={() => deleteNote(note._id)}
+                  >
+                    Delete
+                  </button>
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
+      </section>
+
+      <footer className="sn-footer">
+        Made for students, by students.
+      </footer>
+
+    </main>
   );
 }
 
