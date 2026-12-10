@@ -1,157 +1,199 @@
 
 .study-notes-page {
-  max-width: 1000px;
-  margin: 0 auto;
-  padding: 40px 24px;
-  background: #f8f6f2;
-  color: #332940;
-  font-family: inherit;
+  --notes-purple: #302344;
+  --notes-lavender: #e8ddf8;
+  --notes-accent: #9476bd;
+  --notes-muted: #84798f;
+
+  width: 100%;
+  max-width: 1100px;
   min-height: 100vh;
+  margin: 0 auto;
+  padding: 36px;
+  background: #f8f7f5;
+  color: var(--notes-purple);
+  font-family: inherit;
+  text-align: left;
 }
 
 .study-notes-page * {
   box-sizing: border-box;
 }
 
+/* Page heading */
+
 .study-notes-page .sn-header {
-  background: transparent;
+  background: #e8ddf8;
+  border-radius: 28px;
+  padding: 40px 30px;
+  margin: 24px 0 30px;
   text-align: center;
-  padding: 24px 0 32px;
-  margin-bottom: 16px;
 }
 
 .study-notes-page .sn-label {
-  color: #947ab9;
+  display: block;
+  color: #9476bd;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 3px;
+  margin-bottom: 18px;
 }
 
-.study-notes-page .sn-header h1 {
-  font-size: 36px;
-  font-weight: 600;
+.study-notes-page h1 {
+  color: #302344;
+  font-size: 42px;
+  font-weight: 700;
   letter-spacing: -1.5px;
-  color: #332940;
-  margin: 22px 0 12px;
-}
-
-.study-notes-page .sn-header p {
-  color: #8b8295;
-  font-size: 16px;
-  line-height: 1.6;
-}
-
-.study-notes-page .sn-form {
-  max-width: 620px;
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  background: transparent;
-  padding: 20px;
-  border: none;
-  box-shadow: none;
+  margin: 12px 0;
 }
 
 .study-notes-page h2 {
+  color: #302344;
+  font-size: 26px;
+  font-weight: 700;
+  margin: 0 0 18px;
+}
+
+.study-notes-page h3 {
+  color: #302344;
   font-size: 22px;
+  font-weight: 700;
+}
+
+.study-notes-page p {
+  color: #84798f;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+/* Back to dashboard */
+
+.study-notes-page .sn-back {
+  display: inline-block;
+  background: #ffffff;
+  color: #665181;
+  padding: 12px 20px;
+  border: 1px solid #d9c9ee;
+  border-radius: 12px;
+  text-decoration: none;
   font-weight: 600;
-  color: #332940;
-  text-align: center;
-  margin: 0 0 16px;
+}
+
+.study-notes-page .sn-back:hover {
+  background: #e8ddf8;
+}
+
+/* Create note form */
+
+.study-notes-page .sn-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: #ffffff;
+  border: 1px solid #ebe5f0;
+  border-radius: 24px;
+  padding: 30px;
+  margin-bottom: 32px;
 }
 
 .study-notes-page label {
+  color: #514267;
   font-size: 14px;
   font-weight: 600;
-  color: #51435f;
-  text-align: center;
 }
+
+/* Input fields */
 
 .study-notes-page input,
 .study-notes-page textarea {
+  display: block;
   width: 100%;
-  padding: 17px 18px;
-  border: 1px solid #ded5e8;
-  border-radius: 12px;
-  background: #ffffff;
-  color: #332940;
-  font-size: 15px;
-  font-family: inherit;
+  padding: 16px 18px;
+  border: 1px solid #dcd1e9;
+  border-radius: 14px;
+  background: #faf8fd;
+  color: #302344;
+  font: inherit;
   outline: none;
 }
 
 .study-notes-page input::placeholder,
 .study-notes-page textarea::placeholder {
-  color: #a39aab;
+  color: #a39aad;
 }
 
 .study-notes-page input:focus,
 .study-notes-page textarea:focus {
-  border-color: #927ab3;
-  box-shadow: 0 0 0 3px rgba(146, 122, 179, 0.1);
+  border-color: #a58acb;
+  box-shadow: 0 0 0 3px #eee5fa;
 }
 
 .study-notes-page textarea {
-  min-height: 150px;
+  min-height: 160px;
   resize: vertical;
 }
 
-.study-notes-page .sn-actions {
-  display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin-top: 8px;
-}
+/* Buttons */
 
 .study-notes-page button {
+  background: #302344;
+  color: #ffffff;
   border: none;
-  border-radius: 12px;
-  padding: 16px 24px;
-  font-family: inherit;
-  font-size: 15px;
+  border-radius: 14px;
+  padding: 14px 24px;
+  font: inherit;
   font-weight: 600;
   cursor: pointer;
   transition: background 0.2s ease;
 }
 
-.study-notes-page .sn-primary {
+.study-notes-page button:hover {
   background: #665181;
-  color: #ffffff;
-  flex: 1;
 }
 
-.study-notes-page .sn-primary:hover {
-  background: #55416f;
+.study-notes-page .sn-primary {
+  width: 100%;
+  background: #302344;
+  color: #ffffff;
 }
 
 .study-notes-page .sn-secondary {
-  background: #eee8f5;
+  background: #ffffff;
   color: #665181;
+  border: 1px solid #d5c5eb;
 }
 
 .study-notes-page .sn-secondary:hover {
-  background: #e3d9ef;
+  background: #eee5fa;
 }
 
 .study-notes-page .sn-delete {
-  background: #f5e9ec;
-  color: #a15c6b;
+  background: #f8e5ed;
+  color: #98536e;
 }
 
 .study-notes-page .sn-delete:hover {
-  background: #eed9df;
+  background: #f1d4e1;
 }
 
+.study-notes-page .sn-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+/* My Notes heading */
+
 .study-notes-page .sn-notes-section {
-  margin-top: 40px;
+  margin-top: 36px;
 }
 
 .study-notes-page .sn-section-heading {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  margin-bottom: 20px;
+  justify-content: space-between;
+  margin: 32px 0 20px;
 }
 
 .study-notes-page .sn-section-heading h2 {
@@ -159,66 +201,71 @@
 }
 
 .study-notes-page .sn-section-heading span {
-  background: #eee8f5;
-  color: #665181;
-  border-radius: 20px;
-  padding: 8px 16px;
-  font-size: 13px;
-  font-weight: 600;
+  color: #9476bd;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
 }
+
+/* Saved note cards */
 
 .study-notes-page .sn-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 20px;
+  grid-template-columns:
+    repeat(auto-fit, minmax(240px, 1fr));
+  gap: 22px;
 }
 
 .study-notes-page .sn-card {
-  background: #ffffff;
-  border: 1px solid #ded5e8;
-  border-radius: 16px;
-  padding: 24px;
+  background: #e8ddf8;
+  border-radius: 24px;
+  padding: 26px;
+  overflow-wrap: anywhere;
+}
+
+.study-notes-page .sn-card:nth-child(even) {
+  background: #f0e8fa;
 }
 
 .study-notes-page .sn-card h3 {
-  color: #332940;
-  font-size: 20px;
+  color: #302344;
   margin: 0 0 12px;
-  overflow-wrap: anywhere;
 }
 
 .study-notes-page .sn-card p {
-  color: #8b8295;
-  line-height: 1.7;
+  color: #665879;
   white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  margin-bottom: 24px;
+  margin-bottom: 20px;
 }
 
+/* Empty notes */
+
 .study-notes-page .sn-empty {
+  background: #eee6fa;
+  border-radius: 24px;
+  padding: 40px 24px;
   text-align: center;
-  padding: 32px;
-  background: #ffffff;
-  border: 1px dashed #ded5e8;
-  border-radius: 16px;
-  color: #8b8295;
 }
 
 .study-notes-page .sn-empty h3 {
-  color: #665181;
+  color: #302344;
+  margin: 0 0 10px;
 }
+
+/* Mobile layout */
 
 @media (max-width: 600px) {
   .study-notes-page {
-    padding: 20px 16px;
+    padding: 16px;
   }
 
-  .study-notes-page .sn-header h1 {
-    font-size: 30px;
-  }
-
+  .study-notes-page .sn-header,
   .study-notes-page .sn-form {
-    padding: 8px;
+    padding: 24px;
+  }
+
+  .study-notes-page h1 {
+    font-size: 30px;
   }
 
   .study-notes-page .sn-grid {
