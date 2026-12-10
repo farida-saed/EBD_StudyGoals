@@ -74,12 +74,13 @@ function Home({ user = null, onLogout }) {
       return;
     }
 
-    const routes = {
-      Assignments: "/assignments",
-      "Study Sessions": "/study-schedule",
-      "Exam Planner": "/exam-planner",
-      "Study Notes": "/study-notes",
-    };
+   const routes = {
+  "My Tasks": "/tasks",
+  "Assignments": "/assignments",
+  "Study Sessions": "/study-schedule",
+  "Exam Planner": "/exam-planner",
+  "Study Notes": "/study-notes",
+};
 
     if (routes[title]) {
       navigate(routes[title]);
