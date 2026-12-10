@@ -1,0 +1,322 @@
+    .assignment-tracker {
+    min-height: 100vh;
+    background: #faf9f7;
+    color: #29243e;
+    font-family: 'DM Sans', sans-serif;
+    text-align: left;
+    }
+
+    .assignment-tracker .tracker-content {
+    max-width: 1450px;
+    margin: auto;
+    padding: 42px 45px;
+    }
+
+    .assignment-tracker .tracker-heading {
+    margin-bottom: 30px;
+    }
+
+    .assignment-tracker .tracker-heading h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: -1px;
+    margin: 9px 0;
+    }
+
+    .assignment-tracker .tracker-heading p {
+    color: #777181;
+    font-size: 14px;
+    margin: 0;
+    }
+
+    .tracker-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 28px;
+    }
+
+    .tracker-stat {
+    border-radius: 18px;
+    padding: 24px;
+    transition: transform 0.2s;
+    }
+
+    .tracker-stat:hover {
+    transform: translateY(-3px);
+    }
+
+    .tracker-stat.total {
+    background: #eee5fa;
+    }
+
+    .tracker-stat.pending {
+    background: #fcf0d5;
+    }
+
+    .tracker-stat.submitted {
+    background: #e2f3e9;
+    }
+
+    .tracker-stat span {
+    display: block;
+    font-size: 13px;
+    color: #655474;
+    font-weight: 600;
+    }
+
+    .tracker-stat strong {
+    display: block;
+    font-family: 'Outfit', sans-serif;
+    font-size: 36px;
+    margin-top: 10px;
+    }
+
+    .tracker-form-card {
+    background: white;
+    border: 1px solid #eeebf1;
+    border-radius: 18px;
+    padding: 28px;
+    margin-bottom: 35px;
+    }
+
+    .tracker-form-card h3,
+    .tracker-list-heading {
+    font-family: 'Outfit', sans-serif;
+    font-size: 24px;
+    margin: 0 0 20px;
+    }
+
+    .tracker-form {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 16px;
+    align-items: end;
+    }
+
+    .tracker-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    }
+
+    .tracker-field label {
+    font-size: 13px;
+    font-weight: 700;
+    color: #655474;
+    }
+
+    .assignment-tracker input {
+    width: 100%;
+    min-width: 0;
+    padding: 13px 15px;
+    border: 1px solid #e1dce9;
+    border-radius: 10px;
+    background: #faf9f7;
+    color: #29243e;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .assignment-tracker input:focus {
+    border-color: #ac8de3;
+    box-shadow: 0 0 0 3px #eee5fa;
+    }
+
+    .assignment-tracker button {
+    border: none;
+    border-radius: 10px;
+    padding: 12px 18px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+    }
+
+    .assignment-tracker button:hover {
+    transform: translateY(-2px);
+    }
+
+    .assignment-tracker button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+    }
+
+    .assignment-tracker button:focus-visible {
+    outline: 3px solid #ac8de3;
+    outline-offset: 3px;
+    }
+
+    .tracker-primary-btn {
+    background: #34264e;
+    color: white;
+    }
+
+    .tracker-primary-btn:hover {
+    background: #574078;
+    }
+
+    .tracker-secondary-btn {
+    background: #eee5fa;
+    color: #6545a4;
+    }
+
+    .tracker-form-actions {
+    grid-column: 1 / -1;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    }
+
+    .tracker-assignment-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    }
+
+    .tracker-assignment-card {
+    background: white;
+    border: 1px solid #eeebf1;
+    border-radius: 18px;
+    padding: 24px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    overflow-wrap: anywhere;
+    }
+
+    .tracker-assignment-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(50, 35, 75, 0.08);
+    }
+
+    .tracker-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    }
+
+    .tracker-assignment-card h4 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 21px;
+    margin: 0 0 12px;
+    }
+
+    .tracker-assignment-card p {
+    font-size: 13px;
+    color: #777181;
+    margin: 8px 0;
+    }
+
+    .tracker-status {
+    display: inline-block;
+    border-radius: 20px;
+    padding: 7px 12px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+    }
+
+    .tracker-status.pending {
+    background: #fcf0d5;
+    color: #916b24;
+    }
+
+    .tracker-status.submitted {
+    background: #e2f3e9;
+    color: #397950;
+    }
+
+    .tracker-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    border-top: 1px solid #eeebf1;
+    padding-top: 16px;
+    margin-top: 20px;
+    }
+
+    .tracker-edit-btn {
+    background: #eee5fa;
+    color: #6545a4;
+    }
+
+    .tracker-submit-btn {
+    background: #e2f3e9;
+    color: #397950;
+    }
+
+    .tracker-delete-btn {
+    background: #f9e5ed;
+    color: #a33d58;
+    }
+
+    .tracker-empty {
+    background: white;
+    border: 1px dashed #d8c6f4;
+    border-radius: 18px;
+    padding: 45px 20px;
+    text-align: center;
+    color: #898292;
+    }
+
+    .tracker-empty-symbol {
+    display: block;
+    color: #ac8de3;
+    font-size: 40px;
+    margin-bottom: 12px;
+    }
+
+    .tracker-error {
+    background: #f9e5ed;
+    color: #a33d58;
+    padding: 14px 18px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    }
+
+    .tracker-back-btn {
+    background: #eee5fa;
+    color: #6545a4;
+    }
+
+    @media (max-width: 1100px) {
+    .assignment-tracker .tracker-content {
+        padding: 30px 25px;
+    }
+
+    .tracker-form {
+        grid-template-columns: 1fr 1fr;
+    }
+    }
+
+    @media (max-width: 700px) {
+    .assignment-tracker .tracker-content {
+        padding: 25px 18px;
+    }
+
+    .tracker-stats,
+    .tracker-form,
+    .tracker-assignment-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .assignment-tracker .tracker-heading h2 {
+        font-size: 29px;
+    }
+
+    .tracker-form-card {
+        padding: 20px;
+    }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+    .assignment-tracker * {
+        transition: none !important;
+    }
+    }

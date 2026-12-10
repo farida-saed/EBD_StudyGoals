@@ -356,3 +356,175 @@
     transition: none;
   }
 }
+
+/* =========================================
+   STUDENT PLANNER - AUTHENTICATION POLISH
+========================================= */
+
+/* Subtle visual depth */
+.auth-visual {
+  background:
+    radial-gradient(
+      circle at 85% 15%,
+      rgba(255, 255, 255, 0.45),
+      transparent 35%
+    ),
+    linear-gradient(145deg, #e9e2f5, #ded4ed);
+}
+
+/* Smooth entrance */
+.auth-form-container {
+  animation: auth-fade-in 0.65s ease both;
+}
+
+.auth-visual-content {
+  animation: auth-fade-in 0.8s ease both;
+}
+
+@keyframes auth-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Input improvements */
+.auth-field input {
+  min-height: 49px;
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease;
+}
+
+.auth-field input:hover {
+  border-color: #b8a7ce;
+}
+
+.auth-field input:focus {
+  background: #fefcff;
+  border-color: #9176b2;
+  box-shadow: 0 0 0 4px rgba(145, 118, 178, 0.13);
+}
+
+/* Button interactions */
+.auth-button {
+  min-height: 50px;
+  box-shadow: 0 4px 12px rgba(75, 53, 99, 0.12);
+  transition: all 0.25s ease;
+}
+
+.auth-button:hover:not(:disabled) {
+  background: #55416f;
+  transform: translateY(-2px);
+  box-shadow: 0 7px 18px rgba(75, 53, 99, 0.2);
+}
+
+.auth-button:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: 0 2px 6px rgba(75, 53, 99, 0.12);
+}
+
+/* Links */
+.auth-back,
+.auth-login-link,
+.auth-switch a {
+  transition: color 0.2s ease;
+}
+
+.auth-back:hover,
+.auth-login-link:hover,
+.auth-switch a:hover {
+  color: #9176b2;
+}
+
+/* Homepage registration button */
+.auth-register-link {
+  transition: all 0.25s ease;
+}
+
+.auth-register-link:hover {
+  background: #55416f;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 12px rgba(75, 53, 99, 0.15);
+}
+
+/* Logout interaction */
+.auth-logout {
+  transition: all 0.2s ease;
+}
+
+.auth-logout:hover {
+  background: #eee8f5;
+  border-color: #b8a7ce;
+}
+
+/* Error message refinement */
+.auth-error {
+  line-height: 1.5;
+}
+
+/* Keyboard accessibility */
+.auth-button:focus-visible,
+.auth-logout:focus-visible,
+.auth-register-link:focus-visible,
+.auth-login-link:focus-visible,
+.auth-back:focus-visible,
+.auth-field input:focus-visible {
+  outline: 3px solid rgba(145, 118, 178, 0.35);
+  outline-offset: 3px;
+}
+
+/* Mobile refinements */
+@media (max-width: 850px) {
+  .auth-visual {
+    min-height: 230px;
+    padding: 28px 25px;
+  }
+
+  .auth-form-side {
+    padding: 45px 25px;
+  }
+
+  .auth-form-container {
+    max-width: 460px;
+  }
+}
+
+@media (max-width: 480px) {
+  .auth-visual-content h1 {
+    font-size: 32px;
+    letter-spacing: -1px;
+  }
+
+  .auth-form-container h2 {
+    font-size: 28px;
+  }
+
+  .auth-form-side {
+    padding: 35px 20px;
+  }
+
+  .auth-field input {
+    font-size: 16px;
+  }
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .auth-form-container,
+  .auth-visual-content {
+    animation: none;
+  }
+
+  .auth-button,
+  .auth-field input,
+  .auth-register-link,
+  .auth-logout {
+    transition: none;
+  }
+}
