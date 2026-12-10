@@ -1,0 +1,227 @@
+
+.study-notes-page {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 40px 24px;
+  background: #f8f6f2;
+  color: #332940;
+  font-family: inherit;
+  min-height: 100vh;
+}
+
+.study-notes-page * {
+  box-sizing: border-box;
+}
+
+.study-notes-page .sn-header {
+  background: transparent;
+  text-align: center;
+  padding: 24px 0 32px;
+  margin-bottom: 16px;
+}
+
+.study-notes-page .sn-label {
+  color: #947ab9;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.study-notes-page .sn-header h1 {
+  font-size: 36px;
+  font-weight: 600;
+  letter-spacing: -1.5px;
+  color: #332940;
+  margin: 22px 0 12px;
+}
+
+.study-notes-page .sn-header p {
+  color: #8b8295;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.study-notes-page .sn-form {
+  max-width: 620px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: transparent;
+  padding: 20px;
+  border: none;
+  box-shadow: none;
+}
+
+.study-notes-page h2 {
+  font-size: 22px;
+  font-weight: 600;
+  color: #332940;
+  text-align: center;
+  margin: 0 0 16px;
+}
+
+.study-notes-page label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #51435f;
+  text-align: center;
+}
+
+.study-notes-page input,
+.study-notes-page textarea {
+  width: 100%;
+  padding: 17px 18px;
+  border: 1px solid #ded5e8;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #332940;
+  font-size: 15px;
+  font-family: inherit;
+  outline: none;
+}
+
+.study-notes-page input::placeholder,
+.study-notes-page textarea::placeholder {
+  color: #a39aab;
+}
+
+.study-notes-page input:focus,
+.study-notes-page textarea:focus {
+  border-color: #927ab3;
+  box-shadow: 0 0 0 3px rgba(146, 122, 179, 0.1);
+}
+
+.study-notes-page textarea {
+  min-height: 150px;
+  resize: vertical;
+}
+
+.study-notes-page .sn-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.study-notes-page button {
+  border: none;
+  border-radius: 12px;
+  padding: 16px 24px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.study-notes-page .sn-primary {
+  background: #665181;
+  color: #ffffff;
+  flex: 1;
+}
+
+.study-notes-page .sn-primary:hover {
+  background: #55416f;
+}
+
+.study-notes-page .sn-secondary {
+  background: #eee8f5;
+  color: #665181;
+}
+
+.study-notes-page .sn-secondary:hover {
+  background: #e3d9ef;
+}
+
+.study-notes-page .sn-delete {
+  background: #f5e9ec;
+  color: #a15c6b;
+}
+
+.study-notes-page .sn-delete:hover {
+  background: #eed9df;
+}
+
+.study-notes-page .sn-notes-section {
+  margin-top: 40px;
+}
+
+.study-notes-page .sn-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.study-notes-page .sn-section-heading h2 {
+  margin: 0;
+}
+
+.study-notes-page .sn-section-heading span {
+  background: #eee8f5;
+  color: #665181;
+  border-radius: 20px;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.study-notes-page .sn-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.study-notes-page .sn-card {
+  background: #ffffff;
+  border: 1px solid #ded5e8;
+  border-radius: 16px;
+  padding: 24px;
+}
+
+.study-notes-page .sn-card h3 {
+  color: #332940;
+  font-size: 20px;
+  margin: 0 0 12px;
+  overflow-wrap: anywhere;
+}
+
+.study-notes-page .sn-card p {
+  color: #8b8295;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin-bottom: 24px;
+}
+
+.study-notes-page .sn-empty {
+  text-align: center;
+  padding: 32px;
+  background: #ffffff;
+  border: 1px dashed #ded5e8;
+  border-radius: 16px;
+  color: #8b8295;
+}
+
+.study-notes-page .sn-empty h3 {
+  color: #665181;
+}
+
+@media (max-width: 600px) {
+  .study-notes-page {
+    padding: 20px 16px;
+  }
+
+  .study-notes-page .sn-header h1 {
+    font-size: 30px;
+  }
+
+  .study-notes-page .sn-form {
+    padding: 8px;
+  }
+
+  .study-notes-page .sn-grid {
+    grid-template-columns: 1fr;
+  }
+}
