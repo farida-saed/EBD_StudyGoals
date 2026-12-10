@@ -4,42 +4,42 @@ import "../Auth.css";
 
 const features = [
   {
-    icon: "âœ“",
+    icon: "✓",
     title: "My Tasks",
     description: "Keep your to-do list under control.",
     color: "peach",
     number: "01"
   },
   {
-    icon: "âœ¦",
+    icon: "✦",
     title: "Assignments",
     description: "Never lose track of a deadline.",
     color: "lavender",
     number: "02"
   },
   {
-    icon: "â—·",
+    icon: "◷",
     title: "Study Sessions",
     description: "Make every study hour count.",
     color: "mint",
     number: "03"
   },
   {
-    icon: "â–¤",
+    icon: "▤",
     title: "Exam Planner",
     description: "Stay one step ahead of exam day.",
     color: "yellow",
     number: "04"
   },
   {
-    icon: "âœŽ",
+    icon: "✎",
     title: "Study Notes",
     description: "All your ideas, neatly organized.",
     color: "blue",
     number: "05"
   },
   {
-    icon: "â™™",
+    icon: "♙",
     title: "My Account",
     description: "Your own personalized study space.",
     color: "pink",
@@ -56,7 +56,9 @@ function Home({ user = null, onLogout }) {
       return;
     }
 
-    if (title === "Study Sessions") {
+    if (title === "My Tasks") {
+      navigate("/tasks");
+    } else if (title === "Study Sessions") {
       navigate("/study-schedule");
     } else if (title === "Exam Planner") {
       navigate("/exam-planner");
@@ -94,7 +96,7 @@ function Home({ user = null, onLogout }) {
 
       <aside className="sidebar">
         <div className="brand">
-          <div className="brand-symbol">âœ³</div>
+          <div className="brand-symbol">✳</div>
           <div>
             <h1 id="project-name">Student Planner</h1>
             <span>YOUR STUDY SPACE</span>
@@ -105,30 +107,30 @@ function Home({ user = null, onLogout }) {
 
         <nav className="navigation">
           <a className="nav-link active" href="#home">
-            <span>â—«</span> Overview
+            <span>◫</span> Overview
           </a>
 
           <a className="nav-link" href="#features">
-            <span>âœ“</span> My Planner
+            <span>✓</span> My Planner
           </a>
 
           <a className="nav-link" href="#week">
-            <span>â–¦</span> This Week
+            <span>▦</span> This Week
           </a>
 
           {user ? (
             <a className="nav-link" href="#account">
-              <span>â™™</span> My Account
+              <span>♙</span> My Account
             </a>
           ) : (
             <Link className="nav-link" to="/login">
-              <span>â™™</span> Log in
+              <span>♙</span> Log in
             </Link>
           )}
         </nav>
 
         <div className="sidebar-bottom">
-          <div className="sidebar-illustration">âœ¦</div>
+          <div className="sidebar-illustration">✦</div>
           <p>A little progress every day adds up.</p>
           <span>YOU'VE GOT THIS!</span>
         </div>
@@ -207,14 +209,14 @@ function Home({ user = null, onLogout }) {
               </p>
             </div>
 
-            <div className="heading-decoration">âœ³</div>
+            <div className="heading-decoration">✳</div>
           </div>
 
           <section className="welcome-banner">
             <div className="welcome-copy">
 
               <span className="welcome-tag">
-                âœ¦ YOUR STUDY COMPANION
+                ✦ YOUR STUDY COMPANION
               </span>
 
               <h2>
@@ -233,14 +235,14 @@ function Home({ user = null, onLogout }) {
                   href="#features"
                   className="explore-button"
                 >
-                  Explore your workspace <span>â†—</span>
+                  Explore your workspace <span>↗</span>
                 </a>
               ) : (
                 <Link
                   to="/register"
                   className="explore-button"
                 >
-                  Create your study space <span>â†—</span>
+                  Create your study space <span>↗</span>
                 </Link>
               )}
             </div>
@@ -252,12 +254,12 @@ function Home({ user = null, onLogout }) {
               <div className="art-card card-front">
                 <div className="art-line long"></div>
                 <div className="art-line short"></div>
-                <div className="art-check">âœ“</div>
+                <div className="art-check">✓</div>
                 <div className="art-line medium"></div>
               </div>
 
-              <span className="art-star star-one">âœ¦</span>
-              <span className="art-star star-two">âœ³</span>
+              <span className="art-star star-one">✦</span>
+              <span className="art-star star-two">✳</span>
             </div>
           </section>
 
@@ -269,7 +271,7 @@ function Home({ user = null, onLogout }) {
                   EVERYTHING IN ONE PLACE
                 </span>
 
-                <h2>Your workspace <span>âœ³</span></h2>
+                <h2>Your workspace <span>✳</span></h2>
               </div>
 
               <span className="section-count">06 SPACES</span>
@@ -360,7 +362,7 @@ function Home({ user = null, onLogout }) {
                   <h3>One day at a time.</h3>
                 </div>
 
-                <span className="weekly-symbol">âœ³</span>
+                <span className="weekly-symbol">✳</span>
               </div>
 
               <p>
@@ -382,7 +384,7 @@ function Home({ user = null, onLogout }) {
                             : "day-dot"
                         }
                       >
-                        {index === currentDay ? "âœ¦" : ""}
+                        {index === currentDay ? "✦" : ""}
                       </div>
                     </div>
                   )
@@ -396,7 +398,7 @@ function Home({ user = null, onLogout }) {
             </div>
 
             <div className="quote-card">
-              <span className="quote-mark">â€œ</span>
+              <span className="quote-mark">“</span>
 
               <h3>Progress, not perfection.</h3>
 
@@ -406,7 +408,7 @@ function Home({ user = null, onLogout }) {
               </p>
 
               <span className="quote-decoration">
-                âœ¦ âœ³ âœ¦
+                ✦ ✳ ✦
               </span>
             </div>
 
@@ -423,7 +425,7 @@ function Home({ user = null, onLogout }) {
                     YOUR PERSONAL SPACE
                   </span>
 
-                  <h2>My Account <span>âœ³</span></h2>
+                  <h2>My Account <span>✳</span></h2>
                 </div>
               </div>
 
@@ -472,8 +474,8 @@ function Home({ user = null, onLogout }) {
           )}
 
           <footer className="footer">
-            <span>Â© 2026 Student Planner</span>
-            <span>Made for students, by students. â™¡</span>
+            <span>© 2026 Student Planner</span>
+            <span>Made for students, by students. ♡</span>
           </footer>
 
         </div>
