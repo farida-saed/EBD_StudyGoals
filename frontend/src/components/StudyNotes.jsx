@@ -1,4 +1,7 @@
+
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import "./StudyNotes.css";
 
 const API_URL = "http://localhost:3000/api/study-notes";
 
@@ -122,88 +125,174 @@ function StudyNotes() {
   };
 
   return (
-    <div style={{ padding: "24px", maxWidth: "800px", margin: "auto" }}>
-      <h2>Study Notes</h2>
-      <p>Organize your study notes in one place.</p>
+    <div className="sn-page">
+      <div className="sn-container">
 
-      {error && (
-        <p style={{ color: "red" }}>{error}</p>
-      )}
+        <Link to="/dashboard" className="sn-back">
+          ← Back to Dashboard
+        </Link>
 
-      <div style={{ marginBottom: "24px" }}>
-        <input
-          type="text"
-          placeholder="Note Title"
-          value={title}
-          onChange={(e) => setTitle(e.target.value)}
-          style={{
-            width: "100%",
-            padding: "10px",
-            marginBottom: "10px",
-          }}
-        />
+        <header className="sn-header">
+          <span className="sn-eyebrow">
+            YOUR STUDY SPACE
+          </span>
 
-        <textarea
-          placeholder="Write your notes here..."
-          value={content}
-          onChange={(e) => setContent(e.target.value)}
-          rows="6"
-          style={{
-            width: "100%",
-            padding: "10px",
-            marginBottom: "10px",
-          }}
-        />
+          <h1>Study Notes.</h1>
 
-        <button onClick={saveNote}>
-          {editingId ? "Update Note" : "Add Note"}
-        </button>
+          <p>
+            Capture your ideas, organize your thoughts,
+            and keep learning.
+          </p>
+        </header>
 
-        {editingId && (
-          <button
-            onClick={cancelEdit}
-            style={{ marginLeft: "10px" }}
-          >
-            Cancel
-          </button>
-        )}
-      </div>
-
-      <h3>My Notes</h3>
-
-      {loading ? (
-        <p>Loading notes...</p>
-      ) : notes.length === 0 ? (
-        <p>No notes added yet.</p>
-      ) : (
-        notes.map((note) => (
-          <div
-            key={note._id}
-            style={{
-              border: "1px solid #ddd",
-              borderRadius: "8px",
-              padding: "16px",
-              marginBottom: "12px",
-            }}
-          >
-            <h4>{note.title}</h4>
-            <p style={{ whiteSpace: "pre-wrap" }}>
-              {note.content}
-            </p>
-
-            <button onClick={() => editNote(note)}>
-              Edit
-            </button>
-
-            <button
-              onClick={() => deleteNote(note._id)}
-              style={{ marginLeft: "10px" }}
-            >
-              Delete
-            </button>
+        {error && (
+          <div className="sn-error" role="alert">
+            {error}
           </div>
-        ))
-      )}
+        )}
+
+        <div className="sn-layout">
+
+          <section className="sn-form-card">
+            <span className="sn-eyebrow">
+              {editingId
+                ? "MAKE IT BETTER"
+                : "CAPTURE YOUR IDEAS"}
+            </span>
+
+            <h2>
+              {editingId ? "Edit your note" : "Create a note"}
+            </h2>
+
+            <p>Keep everything you learn in one place.</p>
+
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                saveNote();
+              }}
+            >
+              <label htmlFor="note-title">
+                Note title
+              </label>
+
+              <input
+                id="note-title"
+                type="text"
+                placeholder="e.g. Lecture 8 — React"
+                value={title}
+                onChange={(e) => setTitle(e.target.value)}
+                required
+              />
+
+              <label htmlFor="note-content">
+                Your notes
+              </label>
+
+              <textarea
+                id="note-content"
+                placeholder="Start writing your notes here..."
+                value={content}
+                onChange={(e) => setContent(e.target.value)}
+                required
+              />
+
+              <button
+                type="submit"
+                className="sn-add"
+                disabled={loading}
+              >
+                {editingId ? "Update Note" : "+ Add Note"}
+              </button>
+
+              {editingId && (
+                <button
+                  type="button"
+                  className="sn-cancel"
+                  onClick={cancelEdit}
+                >
+                  Cancel Editing
+                </button>
+              )}
+            </form>
+          </section>
+
+          <section className="sn-notes-section">
+
+            <div className="sn-notes-heading">
+              <h2>My Notes</h2>
+
+              <span className="sn-count">
+                {notes.length}{" "}
+                {notes.length === 1 ? "note" : "notes"}
+              </span>
+            </div>
+
+            {loading ? (
+              <div className="sn-empty">
+                <p>Loading your notes...</p>
+              </div>
+            ) : notes.length === 0 ? (
+              <div className="sn-empty">
+                <div className="sn-empty-icon">✳</div>
+
+                <h3>A fresh page awaits.</h3>
+
+                <p>
+                  Create your first note and start building
+                  your study collection.
+                </p>
+              </div>
+            ) : (
+              <div className="sn-notes-grid">
+                {notes.map((note) => (
+                  <article
+                    className="sn-note-card"
+                    key={note._id}
+                  >
+                    <span className="sn-note-tag">
+                      STUDY NOTE
+                    </span>
+
+                    <h3>{note.title}</h3>
+
+                    <p>{note.content}</p>
+
+                    <div className="sn-note-footer">
+                      <span>
+                        {note.createdAt
+                          ? new Date(
+                              note.createdAt
+                            ).toLocaleDateString()
+                          : "My note"}
+                      </span>
+
+                      <div className="sn-actions">
+                        <button
+                          type="button"
+                          className="sn-edit"
+                          onClick={() => editNote(note)}
+                        >
+                          Edit
+                        </button>
+
+                        <button
+                          type="button"
+                          className="sn-delete"
+                          onClick={() => deleteNote(note._id)}
+                        >
+                          Delete
+                        </button>
+                      </div>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            )}
+          </section>
+
+        </div>
+      </div>
     </div>
   );
 }
