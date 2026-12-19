@@ -19,6 +19,7 @@ async function requestTasks(path = "", options = {}) {
   }
 
   const data = await response.json().catch(() => null);
+
   if (!response.ok) {
     throw new Error(data?.message || "The task request failed.");
   }
@@ -40,10 +41,14 @@ export default function TaskManager() {
     requestTasks("", { signal: controller.signal })
       .then(setTasks)
       .catch((err) => {
-        if (!controller.signal.aborted) setError(err.message);
+        if (!controller.signal.aborted) {
+          setError(err.message);
+        }
       })
       .finally(() => {
-        if (!controller.signal.aborted) setLoading(false);
+        if (!controller.signal.aborted) {
+          setLoading(false);
+        }
       });
 
     return () => controller.abort();
@@ -71,28 +76,39 @@ export default function TaskManager() {
     event.preventDefault();
 
     const title = form.title.trim();
+
     if (!title) {
       setError("Enter a task title.");
       return;
     }
 
     runAction(async () => {
-      const task = await requestTasks(editingId ? `/${editingId}` : "", {
-        method: editingId ? "PUT" : "POST",
-        body: JSON.stringify({ title, dueDate: form.dueDate || null })
-      });
+      const task = await requestTasks(
+        editingId ? `/${editingId}` : "",
+        {
+          method: editingId ? "PUT" : "POST",
+          body: JSON.stringify({
+            title,
+            dueDate: form.dueDate || null
+          })
+        }
+      );
 
       setTasks((current) =>
         editingId
-          ? current.map((item) => (item._id === editingId ? task : item))
+          ? current.map((item) =>
+              item._id === editingId ? task : item
+            )
           : [...current, task]
       );
+
       resetForm();
     });
   }
 
   function editTask(task) {
     setEditingId(task._id);
+
     setForm({
       title: task.title,
       dueDate: task.dueDate?.slice(0, 10) || ""
@@ -103,96 +119,393 @@ export default function TaskManager() {
     runAction(async () => {
       const updated = await requestTasks(`/${task._id}`, {
         method: "PUT",
-        body: JSON.stringify({ completed: !task.completed })
+        body: JSON.stringify({
+          completed: !task.completed
+        })
       });
 
       setTasks((current) =>
-        current.map((item) => (item._id === updated._id ? updated : item))
+        current.map((item) =>
+          item._id === updated._id ? updated : item
+        )
       );
     });
   }
 
   function removeTask(id) {
     runAction(async () => {
-      await requestTasks(`/${id}`, { method: "DELETE" });
-      setTasks((current) => current.filter((task) => task._id !== id));
-      if (editingId === id) resetForm();
+      await requestTasks(`/${id}`, {
+        method: "DELETE"
+      });
+
+      setTasks((current) =>
+        current.filter((task) => task._id !== id)
+      );
+
+      if (editingId === id) {
+        resetForm();
+      }
     });
   }
 
+  const completedCount = tasks.filter(
+    (task) => task.completed
+  ).length;
+
+  const pendingCount = tasks.length - completedCount;
+
   return (
     <main className="task-manager">
-      <Link to="/">Back to dashboard</Link>
-      <h1>My Tasks</h1>
 
-      <form onSubmit={saveTask}>
-        <fieldset disabled={saving || loading}>
-          <legend>{editingId ? "Edit task" : "Add a task"}</legend>
+      {/* SIDEBAR */}
 
-          <label>
-            Task title{" "}
-            <input
-              required
-              value={form.title}
-              onChange={(event) =>
-                setForm({ ...form, title: event.target.value })
-              }
-            />
-          </label>{" "}
+      <aside className="task-sidebar">
 
-          <label>
-            Due date{" "}
-            <input
-              type="date"
-              value={form.dueDate}
-              onChange={(event) =>
-                setForm({ ...form, dueDate: event.target.value })
-              }
-            />
-          </label>{" "}
+        <div className="task-brand">
+          <span className="task-brand-icon">✳</span>
 
-          <button type="submit">
-            {editingId ? "Save changes" : "Add task"}
-          </button>
-          {editingId && (
-            <button type="button" onClick={resetForm}>
-              Cancel
-            </button>
-          )}
-        </fieldset>
-      </form>
+          <div>
+            <strong>StudentPlanner</strong>
+            <small>YOUR STUDY SPACE</small>
+          </div>
+        </div>
 
-      {error && <p role="alert">{error}</p>}
-      {loading && <p>Loading tasksâ€¦</p>}
-      {!loading && !error && tasks.length === 0 && <p>No tasks yet.</p>}
+        <div className="task-nav-label">
+          WORKSPACE
+        </div>
 
-      <ul>
-        {tasks.map((task) => (
-          <li key={task._id}>
-            <label>
-              <input
-                type="checkbox"
-                checked={task.completed}
-                disabled={saving}
-                onChange={() => toggleTask(task)}
-              />{" "}
-              {task.title}
-            </label>
-            {task.dueDate && <span> Â· Due {task.dueDate.slice(0, 10)}</span>}{" "}
-            <button type="button" disabled={saving} onClick={() => editTask(task)}>
-              Edit
-            </button>{" "}
-            <button
-              type="button"
-              disabled={saving}
-              onClick={() => removeTask(task._id)}
+        <nav aria-label="Task navigation">
+
+          <Link to="/" className="task-nav-link">
+            Overview
+          </Link>
+
+          <span className="task-nav-link active">
+            ✦ &nbsp; My Tasks
+          </span>
+
+        </nav>
+
+        <div className="task-sidebar-note">
+          <span>✦</span>
+          <strong>One task at a time.</strong>
+          <small>YOU'VE GOT THIS!</small>
+        </div>
+
+      </aside>
+
+      {/* MAIN CONTENT */}
+
+      <div className="task-main">
+
+        {/* TOP BAR */}
+
+        <div className="task-topbar">
+
+          <span>
+            Workspace &nbsp; / &nbsp; My Tasks
+          </span>
+
+          <Link to="/">
+            Back to Overview
+          </Link>
+
+        </div>
+
+        <div className="task-content">
+
+          {/* PAGE HEADING */}
+
+          <header className="task-heading">
+
+            <span className="task-eyebrow">
+              YOUR PERSONAL PLANNER
+            </span>
+
+            <h1>
+              My Tasks<span>.</span>
+            </h1>
+
+            <p>
+              Stay organized, manage your to-dos,
+              and celebrate every completed task.
+            </p>
+
+          </header>
+
+          {/* STATISTICS CARDS */}
+
+          <section
+            className="task-stats"
+            aria-label="Task statistics"
+          >
+
+            <div className="task-stat total">
+              <span>Total Tasks</span>
+
+              <strong>
+                {tasks.length}
+              </strong>
+
+              <small>
+                Tasks on your list
+              </small>
+            </div>
+
+            <div className="task-stat pending">
+              <span>Pending</span>
+
+              <strong>
+                {pendingCount}
+              </strong>
+
+              <small>
+                Tasks left to complete
+              </small>
+            </div>
+
+            <div className="task-stat completed">
+              <span>Completed</span>
+
+              <strong>
+                {completedCount}
+              </strong>
+
+              <small>
+                Tasks you've finished
+              </small>
+            </div>
+
+          </section>
+
+          {/* ADD NEW TASK */}
+
+          <section className="task-form-card">
+
+            <div className="task-section-eyebrow">
+              PLAN YOUR DAY
+            </div>
+
+            <h2>
+              {editingId
+                ? "Edit Task"
+                : "Add a New Task"}
+            </h2>
+
+            <form onSubmit={saveTask}>
+
+              <fieldset disabled={saving || loading}>
+
+                <label>
+                  Task title
+
+                  <input
+                    required
+                    placeholder="e.g. Finish EBD project"
+                    value={form.title}
+                    onChange={(event) =>
+                      setForm({
+                        ...form,
+                        title: event.target.value
+                      })
+                    }
+                  />
+                </label>
+
+                <label>
+                  Due date
+
+                  <input
+                    type="date"
+                    value={form.dueDate}
+                    onChange={(event) =>
+                      setForm({
+                        ...form,
+                        dueDate: event.target.value
+                      })
+                    }
+                  />
+                </label>
+
+                <div className="task-form-actions">
+
+                  <button
+                    className="task-primary"
+                    type="submit"
+                  >
+                    {editingId
+                      ? "Save Changes"
+                      : "+ Add Task"}
+                  </button>
+
+                  {editingId && (
+                    <button
+                      className="task-secondary"
+                      type="button"
+                      onClick={resetForm}
+                    >
+                      Cancel
+                    </button>
+                  )}
+
+                </div>
+
+              </fieldset>
+
+            </form>
+
+          </section>
+
+          {/* ERROR MESSAGE */}
+
+          {error && (
+            <p
+              className="task-message task-error"
+              role="alert"
             >
-              Delete
-            </button>
-          </li>
-        ))}
-      </ul>
+              {error}
+            </p>
+          )}
+
+          {/* TASK LIST */}
+
+          <section className="task-list-section">
+
+            <div className="task-list-heading">
+
+              <div>
+
+                <span className="task-section-eyebrow">
+                  STAY ON TRACK
+                </span>
+
+                <h2>
+                  My Task List
+                </h2>
+
+              </div>
+
+              <span className="task-count">
+                {tasks.length}{" "}
+                {tasks.length === 1
+                  ? "TASK"
+                  : "TASKS"}
+              </span>
+
+            </div>
+
+            {/* LOADING STATE */}
+
+            {loading ? (
+              <p className="task-message">
+                Loading tasks...
+              </p>
+            ) : tasks.length === 0 && !error ? (
+              <div className="task-empty">
+
+                <span>✦</span>
+
+                <h3>
+                  No tasks yet
+                </h3>
+
+                <p>
+                  Add your first task using
+                  the form above.
+                </p>
+
+              </div>
+            ) : null}
+
+            {/* SAVED TASKS */}
+
+            <ul className="task-list">
+
+              {tasks.map((task) => (
+
+                <li
+                  className={`task-item${
+                    task.completed
+                      ? " is-complete"
+                      : ""
+                  }`}
+                  key={task._id}
+                >
+
+                  <label className="task-item-title">
+
+                    <input
+                      type="checkbox"
+                      checked={task.completed}
+                      disabled={saving}
+                      onChange={() =>
+                        toggleTask(task)
+                      }
+                    />
+
+                    <span>
+                      {task.title}
+                    </span>
+
+                  </label>
+
+                  <div className="task-item-right">
+
+                    <span
+                      className={`task-status ${
+                        task.completed
+                          ? "done"
+                          : "todo"
+                      }`}
+                    >
+                      {task.completed
+                        ? "Completed"
+                        : "Pending"}
+                    </span>
+
+                    {task.dueDate && (
+                      <span className="task-due">
+                        Due{" "}
+                        {task.dueDate.slice(0, 10)}
+                      </span>
+                    )}
+
+                    <button
+                      type="button"
+                      className="task-edit"
+                      disabled={saving}
+                      onClick={() =>
+                        editTask(task)
+                      }
+                    >
+                      Edit
+                    </button>
+
+                    <button
+                      type="button"
+                      className="task-delete"
+                      disabled={saving}
+                      onClick={() =>
+                        removeTask(task._id)
+                      }
+                    >
+                      Delete
+                    </button>
+
+                  </div>
+
+                </li>
+
+              ))}
+
+            </ul>
+
+          </section>
+
+        </div>
+
+      </div>
+
     </main>
   );
 }
-

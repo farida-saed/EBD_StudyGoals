@@ -11,10 +11,12 @@ function ExamPlanner({ onBack }) {
   const [location, setLocation] = useState("");
   const [editingId, setEditingId] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
   const [statusMessage, setStatusMessage] = useState("");
 
   const getAuthHeaders = () => {
     const token = localStorage.getItem("token");
+
     return {
       "Content-Type": "application/json",
       ...(token ? { Authorization: `Bearer ${token}` } : {}),
@@ -25,19 +27,27 @@ function ExamPlanner({ onBack }) {
     return [...examList].sort((a, b) => {
       const dateA = String(a.date || "").slice(0, 10);
       const dateB = String(b.date || "").slice(0, 10);
+
       if (dateA !== dateB) {
         return dateA.localeCompare(dateB);
       }
-      return String(a.time || "").localeCompare(String(b.time || ""));
+
+      return String(a.time || "").localeCompare(
+        String(b.time || "")
+      );
     });
   };
 
   const formatDisplayDate = (rawDate) => {
     if (!rawDate) return "";
+
     const cleanDate = String(rawDate).slice(0, 10);
     const [year, month, day] = cleanDate.split("-").map(Number);
+
     if (!year || !month || !day) return cleanDate;
+
     const localDate = new Date(year, month - 1, day);
+
     return localDate.toLocaleDateString("en-US", {
       weekday: "short",
       month: "short",
@@ -49,18 +59,29 @@ function ExamPlanner({ onBack }) {
   const fetchExams = async () => {
     try {
       setLoading(true);
+
       const response = await fetch(API_URL, {
         headers: getAuthHeaders(),
       });
+
       const data = await response.json();
+
       if (!response.ok) {
-        throw new Error(data.message || "Unable to load exams yet.");
+        throw new Error(
+          data.message || "Unable to load exams."
+        );
       }
-      setExams(sortExamsChronologically(Array.isArray(data) ? data : []));
+
+      setExams(
+        sortExamsChronologically(
+          Array.isArray(data) ? data : []
+        )
+      );
+
       setStatusMessage("");
     } catch (err) {
       setStatusMessage(
-        "Could not load saved exams yet. Make sure the backend server and login are running."
+        "Could not load exams. Check your backend connection and login."
       );
     } finally {
       setLoading(false);
@@ -79,9 +100,17 @@ function ExamPlanner({ onBack }) {
     setEditingId(null);
   };
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    if (!course.trim() || !date || !time.trim() || !location.trim()) return;
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+
+    if (
+      !course.trim() ||
+      !date ||
+      !time.trim() ||
+      !location.trim()
+    ) {
+      return;
+    }
 
     const examData = {
       course: course.trim(),
@@ -90,8 +119,14 @@ function ExamPlanner({ onBack }) {
       location: location.trim(),
     };
 
+    setSaving(true);
+    setStatusMessage("");
+
     try {
-      const url = editingId ? `${API_URL}/${editingId}` : API_URL;
+      const url = editingId
+        ? `${API_URL}/${editingId}`
+        : API_URL;
+
       const method = editingId ? "PUT" : "POST";
 
       const response = await fetch(url, {
@@ -101,26 +136,37 @@ function ExamPlanner({ onBack }) {
       });
 
       const savedExam = await response.json();
+
       if (!response.ok) {
-        throw new Error(savedExam.message || "Could not save exam.");
+        throw new Error(
+          savedExam.message || "Could not save exam."
+        );
       }
 
       if (editingId) {
-        setExams((prev) =>
+        setExams((previous) =>
           sortExamsChronologically(
-            prev.map((item) => (item._id === editingId ? savedExam : item))
+            previous.map((item) =>
+              item._id === editingId ? savedExam : item
+            )
           )
         );
       } else {
-        setExams((prev) => sortExamsChronologically([...prev, savedExam]));
+        setExams((previous) =>
+          sortExamsChronologically([
+            ...previous,
+            savedExam,
+          ])
+        );
       }
 
-      setStatusMessage("");
       resetForm();
     } catch (err) {
       setStatusMessage(
-        "Could not save exam to database yet. Make sure the backend server and login are connected."
+        "Could not save exam. Check your backend connection and login."
       );
+    } finally {
+      setSaving(false);
     }
   };
 
@@ -130,9 +176,17 @@ function ExamPlanner({ onBack }) {
     setDate(String(exam.date || "").slice(0, 10));
     setTime(exam.time || "");
     setLocation(exam.location || "");
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
   };
 
   const handleDelete = async (id) => {
+    setSaving(true);
+    setStatusMessage("");
+
     try {
       const response = await fetch(`${API_URL}/${id}`, {
         method: "DELETE",
@@ -141,167 +195,457 @@ function ExamPlanner({ onBack }) {
 
       if (!response.ok) {
         const data = await response.json();
-        throw new Error(data.message || "Could not delete exam.");
+
+        throw new Error(
+          data.message || "Could not delete exam."
+        );
       }
 
-      setExams((prev) => prev.filter((item) => item._id !== id));
+      setExams((previous) =>
+        previous.filter((item) => item._id !== id)
+      );
+
       if (editingId === id) {
         resetForm();
       }
-      setStatusMessage("");
     } catch (err) {
-      setStatusMessage("Could not delete exam right now.");
+      setStatusMessage(
+        "Could not delete exam right now."
+      );
+    } finally {
+      setSaving(false);
     }
   };
 
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+
+  const isUpcoming = (exam) => {
+    const examDate = new Date(
+      `${String(exam.date).slice(0, 10)}T00:00:00`
+    );
+
+    return examDate >= today;
+  };
+
+  const upcomingExams = exams.filter(isUpcoming);
+  const pastExams = exams.filter(
+    (exam) => !isUpcoming(exam)
+  );
+
   return (
-    <div className="exam-planner">
-      <button type="button" className="back-button" onClick={onBack}>
-        ← Back to Overview
-      </button>
+    <div className="exam-dashboard-layout">
 
-      <section className="exam-hero">
-        <div>
-          <span className="eyebrow">SPACE 04 • EXAM PLANNER</span>
-          <h2>Stay one step ahead of exam day.</h2>
-          <p>
-            Add your upcoming exams, track room locations, and keep every exam
-            date organized in chronological order.
-          </p>
+      {/* SIDEBAR */}
+
+      <aside className="exam-sidebar">
+
+        <div className="exam-sidebar-brand">
+          <span className="exam-brand-icon">
+            ✳
+          </span>
+
+          <div>
+            <strong>StudentPlanner</strong>
+            <small>YOUR STUDY SPACE</small>
+          </div>
         </div>
-        <div className="exam-count-badge">
-          {exams.length} {exams.length === 1 ? "Upcoming Exam" : "Upcoming Exams"}
+
+        <span className="exam-sidebar-label">
+          WORKSPACE
+        </span>
+
+        <nav className="exam-sidebar-nav">
+
+          <button
+            type="button"
+            onClick={onBack}
+          >
+            Overview
+          </button>
+
+          <span className="exam-sidebar-active">
+            ✦ &nbsp; Exam Planner
+          </span>
+
+        </nav>
+
+        <div className="exam-sidebar-footer">
+          <span>✦</span>
+          <strong>
+            Stay one step ahead.
+          </strong>
+          <small>
+            YOU'VE GOT THIS!
+          </small>
         </div>
-      </section>
 
-      {statusMessage && (
-        <div className="exam-status-banner">{statusMessage}</div>
-      )}
+      </aside>
 
-      <div className="exam-layout">
-        <div className="exam-form-card">
-          <h3>{editingId ? "Edit Exam" : "Add New Exam"}</h3>
-          <form className="exam-form" onSubmit={handleSubmit}>
-            <div className="form-group">
-              <label htmlFor="exam-course">Course Name</label>
-              <input
-                id="exam-course"
-                type="text"
-                placeholder="e.g., BINF 503 - Electronic Business"
-                value={course}
-                onChange={(e) => setCourse(e.target.value)}
-                required
-              />
+      {/* MAIN CONTENT */}
+
+      <main className="exam-dashboard-main">
+
+        {/* TOP BAR */}
+
+        <div className="exam-dashboard-topbar">
+
+          <span>
+            Workspace &nbsp; / &nbsp; Exam Planner
+          </span>
+
+          <button
+            type="button"
+            onClick={onBack}
+          >
+            Back to Overview
+          </button>
+
+        </div>
+
+        <div className="exam-dashboard-content">
+
+          {/* HEADING */}
+
+          <header className="exam-dashboard-heading">
+
+            <span className="exam-eyebrow">
+              YOUR ACADEMIC PLANNER
+            </span>
+
+            <h1>
+              Exam Planner
+              <span>.</span>
+            </h1>
+
+            <p>
+              Organize your exams, track locations,
+              and stay prepared for every exam day.
+            </p>
+
+          </header>
+
+          {/* STATISTICS */}
+
+          <section className="exam-dashboard-stats">
+
+            <div className="exam-dashboard-stat total">
+
+              <span>Total Exams</span>
+
+              <strong>
+                {exams.length}
+              </strong>
+
+              <small>
+                Exams in your planner
+              </small>
+
             </div>
 
-            <div className="form-row">
-              <div className="form-group">
-                <label htmlFor="exam-date">Exam Date</label>
+            <div className="exam-dashboard-stat upcoming">
+
+              <span>Upcoming Exams</span>
+
+              <strong>
+                {upcomingExams.length}
+              </strong>
+
+              <small>
+                Exams still ahead
+              </small>
+
+            </div>
+
+            <div className="exam-dashboard-stat past">
+
+              <span>Past Exams</span>
+
+              <strong>
+                {pastExams.length}
+              </strong>
+
+              <small>
+                Exams already passed
+              </small>
+
+            </div>
+
+          </section>
+
+          {/* STATUS MESSAGE */}
+
+          {statusMessage && (
+            <div
+              className="exam-status-banner"
+              role="alert"
+            >
+              {statusMessage}
+            </div>
+          )}
+
+          {/* ADD EXAM FORM */}
+
+          <section className="exam-dashboard-form-card">
+
+            <span className="exam-eyebrow">
+              PLAN AHEAD
+            </span>
+
+            <h2>
+              {editingId
+                ? "Edit Exam"
+                : "Add a New Exam"}
+            </h2>
+
+            <p className="exam-form-description">
+              Keep all your exam details in one place.
+            </p>
+
+            <form
+              className="exam-dashboard-form"
+              onSubmit={handleSubmit}
+            >
+
+              <div className="exam-dashboard-field">
+
+                <label htmlFor="exam-course">
+                  Course Name
+                </label>
+
+                <input
+                  id="exam-course"
+                  type="text"
+                  placeholder="e.g. Electronic Business"
+                  value={course}
+                  onChange={(event) =>
+                    setCourse(event.target.value)
+                  }
+                  required
+                />
+
+              </div>
+
+              <div className="exam-dashboard-field">
+
+                <label htmlFor="exam-date">
+                  Exam Date
+                </label>
+
                 <input
                   id="exam-date"
                   type="date"
                   value={date}
-                  onChange={(e) => setDate(e.target.value)}
+                  onChange={(event) =>
+                    setDate(event.target.value)
+                  }
                   required
                 />
+
               </div>
 
-              <div className="form-group">
-                <label htmlFor="exam-time">Exam Time</label>
+              <div className="exam-dashboard-field">
+
+                <label htmlFor="exam-time">
+                  Exam Time
+                </label>
+
                 <input
                   id="exam-time"
                   type="time"
                   value={time}
-                  onChange={(e) => setTime(e.target.value)}
+                  onChange={(event) =>
+                    setTime(event.target.value)
+                  }
                   required
                 />
+
               </div>
-            </div>
 
-            <div className="form-group">
-              <label htmlFor="exam-location">Location / Room</label>
-              <input
-                id="exam-location"
-                type="text"
-                placeholder="e.g., Hall B2 / Room 304"
-                value={location}
-                onChange={(e) => setLocation(e.target.value)}
-                required
-              />
-            </div>
+              <div className="exam-dashboard-field">
 
-            <div className="form-actions">
-              <button type="submit" className="primary-exam-btn">
-                {editingId ? "Save Changes" : "+ Add Exam"}
-              </button>
-              {editingId && (
+                <label htmlFor="exam-location">
+                  Location / Room
+                </label>
+
+                <input
+                  id="exam-location"
+                  type="text"
+                  placeholder="e.g. Hall B2 / Room 304"
+                  value={location}
+                  onChange={(event) =>
+                    setLocation(event.target.value)
+                  }
+                  required
+                />
+
+              </div>
+
+              <div className="exam-dashboard-actions">
+
                 <button
-                  type="button"
-                  className="secondary-exam-btn"
-                  onClick={resetForm}
+                  type="submit"
+                  className="exam-dashboard-primary"
+                  disabled={saving || loading}
                 >
-                  Cancel
+                  {editingId
+                    ? "Save Changes"
+                    : "+ Add Exam"}
                 </button>
-              )}
-            </div>
-          </form>
-        </div>
 
-        <div className="exam-list-card">
-          <div className="exam-list-header">
-            <h3>Upcoming Exams</h3>
-            <span>Sorted by date & time</span>
-          </div>
+                {editingId && (
+                  <button
+                    type="button"
+                    className="exam-dashboard-secondary"
+                    onClick={resetForm}
+                    disabled={saving}
+                  >
+                    Cancel
+                  </button>
+                )}
 
-          {loading ? (
-            <div className="exam-empty-state">
-              <p>Loading your exam schedule...</p>
+              </div>
+
+            </form>
+
+          </section>
+
+          {/* EXAM LIST */}
+
+          <section className="exam-dashboard-list-card">
+
+            <div className="exam-dashboard-list-heading">
+
+              <div>
+
+                <span className="exam-eyebrow">
+                  STAY PREPARED
+                </span>
+
+                <h2>
+                  My Exams
+                </h2>
+
+              </div>
+
+              <span className="exam-dashboard-count">
+                {exams.length}{" "}
+                {exams.length === 1
+                  ? "EXAM"
+                  : "EXAMS"}
+              </span>
+
             </div>
-          ) : exams.length === 0 ? (
-            <div className="exam-empty-state">
-              <span className="empty-icon">▤</span>
-              <h4>No exams scheduled yet</h4>
-              <p>
-                Use the form on the left to add your first upcoming exam.
-              </p>
-            </div>
-          ) : (
-            <div className="exam-cards">
-              {exams.map((exam) => (
-                <article className="exam-item" key={exam._id}>
-                  <div className="exam-item-main">
-                    <h4>{exam.course}</h4>
-                    <div className="exam-meta">
-                      <span className="exam-pill">
-                        📅 {formatDisplayDate(exam.date)}
-                      </span>
-                      <span className="exam-pill">⏰ {exam.time}</span>
-                      <span className="exam-pill">📍 {exam.location}</span>
+
+            {loading ? (
+
+              <div className="exam-dashboard-empty">
+                <p>Loading exams...</p>
+              </div>
+
+            ) : exams.length === 0 ? (
+
+              <div className="exam-dashboard-empty">
+
+                <span>✦</span>
+
+                <h3>
+                  No exams scheduled yet
+                </h3>
+
+                <p>
+                  Add your first exam using the form above.
+                </p>
+
+              </div>
+
+            ) : (
+
+              <div className="exam-dashboard-cards">
+
+                {exams.map((exam) => (
+
+                  <article
+                    className="exam-dashboard-item"
+                    key={exam._id}
+                  >
+
+                    <div className="exam-dashboard-item-main">
+
+                      <h3>
+                        {exam.course}
+                      </h3>
+
+                      <div className="exam-dashboard-meta">
+
+                        <span>
+                          {formatDisplayDate(exam.date)}
+                        </span>
+
+                        <span>
+                          {exam.time}
+                        </span>
+
+                        <span>
+                          {exam.location}
+                        </span>
+
+                      </div>
+
                     </div>
-                  </div>
 
-                  <div className="exam-item-actions">
-                    <button
-                      type="button"
-                      className="edit-exam-btn"
-                      onClick={() => handleEdit(exam)}
-                    >
-                      Edit
-                    </button>
-                    <button
-                      type="button"
-                      className="delete-exam-btn"
-                      onClick={() => handleDelete(exam._id)}
-                    >
-                      Delete
-                    </button>
-                  </div>
-                </article>
-              ))}
-            </div>
-          )}
+                    <div className="exam-dashboard-item-right">
+
+                      <span
+                        className={`exam-dashboard-status ${
+                          isUpcoming(exam)
+                            ? "upcoming"
+                            : "past"
+                        }`}
+                      >
+                        {isUpcoming(exam)
+                          ? "Upcoming"
+                          : "Past"}
+                      </span>
+
+                      <button
+                        type="button"
+                        className="exam-dashboard-edit"
+                        onClick={() =>
+                          handleEdit(exam)
+                        }
+                        disabled={saving}
+                      >
+                        Edit
+                      </button>
+
+                      <button
+                        type="button"
+                        className="exam-dashboard-delete"
+                        onClick={() =>
+                          handleDelete(exam._id)
+                        }
+                        disabled={saving}
+                      >
+                        Delete
+                      </button>
+
+                    </div>
+
+                  </article>
+
+                ))}
+
+              </div>
+
+            )}
+
+          </section>
+
         </div>
-      </div>
+
+      </main>
+
     </div>
   );
 }
