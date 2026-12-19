@@ -1,10 +1,10 @@
-
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import "./AssignmentTracker.css";
 
 const API_URL = "http://localhost:3000/api/assignments";
 
-function AssignmentTracker({ onBack }) {
+export default function AssignmentTracker() {
   const [assignments, setAssignments] = useState([]);
   const [title, setTitle] = useState("");
   const [course, setCourse] = useState("");
@@ -17,7 +17,7 @@ function AssignmentTracker({ onBack }) {
   function getHeaders() {
     return {
       "Content-Type": "application/json",
-      Authorization: `Bearer ${localStorage.getItem("token")}`
+      Authorization: `Bearer ${localStorage.getItem("token")}`,
     };
   }
 
@@ -25,7 +25,7 @@ function AssignmentTracker({ onBack }) {
     async function loadAssignments() {
       try {
         const response = await fetch(API_URL, {
-          headers: getHeaders()
+          headers: getHeaders(),
         });
 
         const data = await response.json();
@@ -47,6 +47,13 @@ function AssignmentTracker({ onBack }) {
     loadAssignments();
   }, []);
 
+  function resetForm() {
+    setTitle("");
+    setCourse("");
+    setDeadline("");
+    setEditingId(null);
+  }
+
   async function saveAssignment(event) {
     event.preventDefault();
     setError("");
@@ -61,8 +68,8 @@ function AssignmentTracker({ onBack }) {
           body: JSON.stringify({
             title,
             course,
-            deadline
-          })
+            deadline,
+          }),
         }
       );
 
@@ -83,10 +90,7 @@ function AssignmentTracker({ onBack }) {
           )
         );
       } else {
-        setAssignments((previous) => [
-          ...previous,
-          data
-        ]);
+        setAssignments((previous) => [...previous, data]);
       }
 
       resetForm();
@@ -97,19 +101,17 @@ function AssignmentTracker({ onBack }) {
     }
   }
 
-  function resetForm() {
-    setTitle("");
-    setCourse("");
-    setDeadline("");
-    setEditingId(null);
-  }
-
   function startEditing(assignment) {
     setEditingId(assignment._id);
     setTitle(assignment.title);
     setCourse(assignment.course);
     setDeadline(assignment.deadline.slice(0, 10));
     setError("");
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
   }
 
   async function toggleSubmitted(assignment) {
@@ -122,8 +124,8 @@ function AssignmentTracker({ onBack }) {
           method: "PUT",
           headers: getHeaders(),
           body: JSON.stringify({
-            submitted: !assignment.submitted
-          })
+            submitted: !assignment.submitted,
+          }),
         }
       );
 
@@ -137,9 +139,7 @@ function AssignmentTracker({ onBack }) {
 
       setAssignments((previous) =>
         previous.map((item) =>
-          item._id === assignment._id
-            ? data
-            : item
+          item._id === assignment._id ? data : item
         )
       );
     } catch (err) {
@@ -155,16 +155,14 @@ function AssignmentTracker({ onBack }) {
     }
 
     try {
-      const response = await fetch(
-        `${API_URL}/${id}`,
-        {
-          method: "DELETE",
-          headers: getHeaders()
-        }
-      );
+      const response = await fetch(`${API_URL}/${id}`, {
+        method: "DELETE",
+        headers: getHeaders(),
+      });
 
       if (!response.ok) {
         const data = await response.json();
+
         throw new Error(
           data.message || "Failed to delete assignment"
         );
@@ -192,11 +190,14 @@ function AssignmentTracker({ onBack }) {
   return (
     <div className="dashboard assignment-tracker">
 
+      {/* SIDEBAR */}
+
       <aside className="sidebar">
         <div className="brand">
           <div className="brand-symbol">✳</div>
+
           <div>
-            <h1 id="project-name">Student Planner</h1>
+            <h1 id="project-name">StudentPlanner</h1>
             <span>YOUR STUDY SPACE</span>
           </div>
         </div>
@@ -206,97 +207,116 @@ function AssignmentTracker({ onBack }) {
         </div>
 
         <nav className="navigation">
-          <a
+          <Link
             className="nav-link"
-            href="/dashboard"
-            onClick={(event) => {
-              event.preventDefault();
-              onBack();
-            }}
+            to="/dashboard"
           >
             <span>◫</span> Overview
-          </a>
+          </Link>
 
-          <a
+          <Link
             className="nav-link active"
-            href="/assignments"
+            to="/assignments"
             aria-current="page"
           >
             <span>✦</span> Assignments
-          </a>
+          </Link>
         </nav>
 
         <div className="sidebar-bottom">
           <div className="sidebar-illustration">
             ✦
           </div>
+
           <p>One assignment at a time.</p>
           <span>YOU'VE GOT THIS!</span>
         </div>
       </aside>
 
+      {/* MAIN CONTENT */}
+
       <main className="main-content">
+
+        {/* TOP BAR */}
 
         <header className="topbar">
           <div className="breadcrumb">
             Workspace <span>/</span> Assignments
           </div>
 
-          <button
-            type="button"
+          <Link
+            to="/dashboard"
             className="tracker-back-btn"
-            onClick={onBack}
           >
             Back to Overview
-          </button>
+          </Link>
         </header>
 
         <div className="tracker-content">
 
+          {/* PAGE HEADING */}
+
           <div className="page-heading tracker-heading">
             <div>
               <span className="eyebrow">
-                YOUR ACADEMIC PLANNER
+                YOUR PERSONAL STUDY PLANNER
               </span>
 
               <h2>
-                Assignment Tracker
+                My Assignments
                 <span className="dot">.</span>
               </h2>
 
               <p>
-                Organize your assignments and never
-                miss a deadline.
+                Organize your assignments, stay on track,
+                and never miss a deadline.
               </p>
-            </div>
-
-            <div className="heading-decoration">
-              ✦
             </div>
           </div>
 
+          {/* STATISTICS */}
+
           <div className="tracker-stats">
+
             <div className="tracker-stat total">
               <span>Total Assignments</span>
+
               <strong>
                 {loading ? "—" : assignments.length}
               </strong>
+
+              <small>
+                Assignments in your planner
+              </small>
             </div>
 
             <div className="tracker-stat pending">
               <span>Pending</span>
+
               <strong>
                 {loading ? "—" : pendingCount}
               </strong>
+
+              <small>
+                Assignments not yet submitted
+              </small>
             </div>
 
             <div className="tracker-stat submitted">
               <span>Submitted</span>
+
               <strong>
                 {loading ? "—" : submittedCount}
               </strong>
+
+              <small>
+                Assignments marked as submitted
+              </small>
             </div>
+
           </div>
+
+          {/* ERROR MESSAGE */}
 
           {error && (
             <p className="tracker-error" role="alert">
@@ -304,17 +324,31 @@ function AssignmentTracker({ onBack }) {
             </p>
           )}
 
+          {/* ADD ASSIGNMENT FORM */}
+
           <section className="tracker-form-card">
-            <h3>
-              {editingId
-                ? "Edit Assignment"
-                : "Add a New Assignment"}
-            </h3>
+
+            <div className="tracker-form-heading">
+              <span className="eyebrow">
+                PLAN YOUR WORK
+              </span>
+
+              <h3>
+                {editingId
+                  ? "Edit Assignment"
+                  : "New Assignment"}
+              </h3>
+
+              <p>
+                Keep track of your coursework and deadlines.
+              </p>
+            </div>
 
             <form
               className="tracker-form"
               onSubmit={saveAssignment}
             >
+
               <div className="tracker-field">
                 <label htmlFor="assignment-title">
                   Assignment Title
@@ -340,7 +374,7 @@ function AssignmentTracker({ onBack }) {
                 <input
                   id="assignment-course"
                   type="text"
-                  placeholder="e.g. EBD"
+                  placeholder="e.g. Database Management"
                   value={course}
                   onChange={(event) =>
                     setCourse(event.target.value)
@@ -374,8 +408,8 @@ function AssignmentTracker({ onBack }) {
                   {saving
                     ? "Saving..."
                     : editingId
-                      ? "Save Changes"
-                      : "+ Add Assignment"}
+                    ? "Save Changes"
+                    : "+ Add Assignment"}
                 </button>
 
                 {editingId && (
@@ -389,120 +423,136 @@ function AssignmentTracker({ onBack }) {
                   </button>
                 )}
               </div>
+
             </form>
           </section>
 
-          <div className="section-heading">
-            <div>
-              <span className="eyebrow">
-                STAY ON TRACK
-              </span>
-              <h2>My Assignments</h2>
-            </div>
+          {/* ASSIGNMENT LIST */}
 
-            <span className="section-count">
-              {assignments.length} ASSIGNMENTS
-            </span>
-          </div>
+          <section className="tracker-list-section">
 
-          {loading && (
-            <div className="tracker-empty">
-              Loading assignments...
-            </div>
-          )}
-
-          {!loading &&
-            !error &&
-            assignments.length === 0 && (
-              <div className="tracker-empty">
-                <span className="tracker-empty-symbol">
-                  ✦
+            <div className="section-heading">
+              <div>
+                <span className="eyebrow">
+                  STAY ON TRACK
                 </span>
-                <h3>No assignments yet</h3>
-                <p>
-                  Add your first assignment and start
-                  organizing your deadlines.
-                </p>
+
+                <h2>My Assignments</h2>
+              </div>
+
+              <span className="section-count">
+                {assignments.length}{" "}
+                {assignments.length === 1
+                  ? "ASSIGNMENT"
+                  : "ASSIGNMENTS"}
+              </span>
+            </div>
+
+            {loading && (
+              <div className="tracker-empty">
+                Loading assignments...
               </div>
             )}
 
-          <div className="tracker-assignment-grid">
-            {assignments.map((assignment) => (
-              <article
-                className="tracker-assignment-card"
-                key={assignment._id}
-              >
-                <div className="tracker-card-header">
-                  <h4>{assignment.title}</h4>
-
-                  <span
-                    className={`tracker-status ${
-                      assignment.submitted
-                        ? "submitted"
-                        : "pending"
-                    }`}
-                  >
-                    {assignment.submitted
-                      ? "Submitted"
-                      : "Pending"}
+            {!loading &&
+              !error &&
+              assignments.length === 0 && (
+                <div className="tracker-empty">
+                  <span className="tracker-empty-symbol">
+                    ✦
                   </span>
+
+                  <h3>No assignments yet</h3>
+
+                  <p>
+                    Add your first assignment and start
+                    organizing your deadlines.
+                  </p>
                 </div>
+              )}
 
-                <p>
-                  <strong>Course:</strong>{" "}
-                  {assignment.course}
-                </p>
+            <div className="tracker-assignment-grid">
 
-                <p>
-                  <strong>Deadline:</strong>{" "}
-                  {assignment.deadline.slice(0, 10)}
-                </p>
+              {assignments.map((assignment) => (
+                <article
+                  className="tracker-assignment-card"
+                  key={assignment._id}
+                >
 
-                <div className="tracker-card-actions">
-                  <button
-                    type="button"
-                    className="tracker-edit-btn"
-                    onClick={() =>
-                      startEditing(assignment)
-                    }
-                    disabled={saving}
-                  >
-                    Edit
-                  </button>
+                  <div className="tracker-card-header">
+                    <h4>{assignment.title}</h4>
 
-                  <button
-                    type="button"
-                    className="tracker-submit-btn"
-                    onClick={() =>
-                      toggleSubmitted(assignment)
-                    }
-                    disabled={saving}
-                  >
-                    {assignment.submitted
-                      ? "Mark Pending"
-                      : "Mark Submitted"}
-                  </button>
+                    <span
+                      className={`tracker-status ${
+                        assignment.submitted
+                          ? "submitted"
+                          : "pending"
+                      }`}
+                    >
+                      {assignment.submitted
+                        ? "Submitted"
+                        : "Pending"}
+                    </span>
+                  </div>
 
-                  <button
-                    type="button"
-                    className="tracker-delete-btn"
-                    onClick={() =>
-                      deleteAssignment(assignment._id)
-                    }
-                    disabled={saving}
-                  >
-                    Delete
-                  </button>
-                </div>
-              </article>
-            ))}
-          </div>
+                  <p>
+                    <strong>Course:</strong>{" "}
+                    {assignment.course}
+                  </p>
+
+                  <p>
+                    <strong>Deadline:</strong>{" "}
+                    {assignment.deadline.slice(0, 10)}
+                  </p>
+
+                  <div className="tracker-card-actions">
+
+                    <button
+                      type="button"
+                      className="tracker-edit-btn"
+                      onClick={() =>
+                        startEditing(assignment)
+                      }
+                      disabled={saving}
+                    >
+                      Edit
+                    </button>
+
+                    <button
+                      type="button"
+                      className="tracker-submit-btn"
+                      onClick={() =>
+                        toggleSubmitted(assignment)
+                      }
+                      disabled={saving}
+                    >
+                      {assignment.submitted
+                        ? "Mark Pending"
+                        : "Mark Submitted"}
+                    </button>
+
+                    <button
+                      type="button"
+                      className="tracker-delete-btn"
+                      onClick={() =>
+                        deleteAssignment(assignment._id)
+                      }
+                      disabled={saving}
+                    >
+                      Delete
+                    </button>
+
+                  </div>
+                </article>
+              ))}
+
+            </div>
+
+          </section>
 
           <footer className="footer">
             <span>© 2026 Student Planner</span>
-            <span>
-              Made for students, by students. ♡
-            </span>
+            <span>Made for students, by students.</span>
           </footer>
 
         </div>
@@ -510,5 +560,3 @@ function AssignmentTracker({ onBack }) {
     </div>
   );
 }
-
-export default AssignmentTracker;

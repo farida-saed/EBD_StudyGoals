@@ -1,35 +1,31 @@
-/* =========================================
-   EXAM PLANNER — MAIN LAYOUT
-   ========================================= */
+/* ASSIGNMENT TRACKER — DASHBOARD */
 
-.exam-dashboard-layout {
-  --exam-purple: #2b2342;
-  --exam-text: #2d2540;
-  --exam-muted: #8b8298;
-  --exam-border: #ece7f0;
+.assignment-tracker {
+  --tracker-purple: #2b2342;
+  --tracker-text: #2d2540;
+  --tracker-muted: #8b8298;
+  --tracker-border: #ece7f0;
 
   display: flex;
   width: 100%;
   min-height: 100vh;
   margin: 0;
   background: #faf9f7;
-  color: var(--exam-text);
+  color: var(--tracker-text);
   font-family: "DM Sans", sans-serif;
   text-align: left;
   box-sizing: border-box;
 }
 
-.exam-dashboard-layout *,
-.exam-dashboard-layout *::before,
-.exam-dashboard-layout *::after {
+.assignment-tracker *,
+.assignment-tracker *::before,
+.assignment-tracker *::after {
   box-sizing: border-box;
 }
 
-/* =========================================
-   SIDEBAR
-   ========================================= */
+/* SIDEBAR */
 
-.exam-sidebar {
+.assignment-tracker .sidebar {
   display: flex;
   flex-direction: column;
   width: 220px;
@@ -40,14 +36,14 @@
   color: #ffffff;
 }
 
-.exam-sidebar-brand {
+.assignment-tracker .brand {
   display: flex;
   align-items: center;
   gap: 11px;
   margin-bottom: 65px;
 }
 
-.exam-brand-icon {
+.assignment-tracker .brand-symbol {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -59,15 +55,16 @@
   font-size: 23px;
 }
 
-.exam-sidebar-brand strong {
-  display: block;
+.assignment-tracker .brand h1 {
+  margin: 0;
+  color: #ffffff;
   font-family: "Outfit", sans-serif;
   font-size: 15px;
   font-weight: 700;
   letter-spacing: -0.5px;
 }
 
-.exam-sidebar-brand small {
+.assignment-tracker .brand span {
   display: block;
   margin-top: 5px;
   color: #bcaed0;
@@ -76,7 +73,7 @@
   letter-spacing: 1.5px;
 }
 
-.exam-sidebar-label {
+.assignment-tracker .sidebar-heading {
   margin: 0 0 16px 12px;
   color: #a99abb;
   font-size: 10px;
@@ -84,16 +81,16 @@
   letter-spacing: 1.8px;
 }
 
-.exam-sidebar-nav {
+.assignment-tracker .navigation {
   display: flex;
   flex-direction: column;
   gap: 9px;
 }
 
-.exam-sidebar-nav button,
-.exam-sidebar-active {
+.assignment-tracker .nav-link {
   display: flex;
   align-items: center;
+  gap: 9px;
   width: 100%;
   min-height: 45px;
   padding: 12px 15px;
@@ -105,23 +102,21 @@
   font-size: 13px;
   font-weight: 600;
   text-align: left;
+  text-decoration: none;
+  transition: background 0.2s;
 }
 
-.exam-sidebar-nav button {
-  cursor: pointer;
-}
-
-.exam-sidebar-nav button:hover {
+.assignment-tracker .nav-link:hover {
   background: rgba(255, 255, 255, 0.08);
   color: #ffffff;
 }
 
-.exam-sidebar-active {
+.assignment-tracker .nav-link.active {
   background: #4a3a68;
   color: #ffffff;
 }
 
-.exam-sidebar-footer {
+.assignment-tracker .sidebar-bottom {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -133,34 +128,34 @@
   text-align: center;
 }
 
-.exam-sidebar-footer > span {
+.assignment-tracker .sidebar-illustration {
   color: #c6a8f3;
   font-size: 30px;
 }
 
-.exam-sidebar-footer strong {
+.assignment-tracker .sidebar-bottom p {
+  margin: 0;
+  color: #ffffff;
   font-size: 13px;
   font-weight: 700;
 }
 
-.exam-sidebar-footer small {
+.assignment-tracker .sidebar-bottom > span {
   color: #c1b0d9;
   font-size: 9px;
   font-weight: 700;
   letter-spacing: 1.5px;
 }
 
-/* =========================================
-   MAIN CONTENT
-   ========================================= */
+/* MAIN CONTENT */
 
-.exam-dashboard-main {
+.assignment-tracker .main-content {
   flex: 1;
   min-width: 0;
   background: #faf9f7;
 }
 
-.exam-dashboard-topbar {
+.assignment-tracker .topbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -171,13 +166,21 @@
   background: #ffffff;
 }
 
-.exam-dashboard-topbar > span {
+.assignment-tracker .breadcrumb {
   color: #99909f;
   font-size: 12px;
   font-weight: 600;
 }
 
-.exam-dashboard-topbar button {
+.assignment-tracker .breadcrumb span {
+  margin: 0 8px;
+  color: #b8afc2;
+}
+
+.assignment-tracker .tracker-back-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   padding: 10px 16px;
   border: 1px solid #e9e1ef;
   border-radius: 10px;
@@ -186,28 +189,31 @@
   font-family: inherit;
   font-size: 12px;
   font-weight: 700;
+  text-decoration: none;
   cursor: pointer;
 }
 
-.exam-dashboard-topbar button:hover {
+.assignment-tracker .tracker-back-btn:hover {
   background: #e5d8f5;
 }
 
-.exam-dashboard-content {
+.assignment-tracker .tracker-content {
   width: min(1160px, 100%);
   margin: 0 auto;
   padding: 44px 38px 75px;
 }
 
-/* =========================================
-   PAGE HEADING
-   ========================================= */
+/* PAGE HEADING */
 
-.exam-dashboard-heading {
+.assignment-tracker .tracker-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
   margin-bottom: 29px;
 }
 
-.exam-eyebrow {
+.assignment-tracker .eyebrow {
   display: block;
   margin-bottom: 12px;
   color: #9a7bbb;
@@ -217,7 +223,7 @@
   text-transform: uppercase;
 }
 
-.exam-dashboard-heading h1 {
+.assignment-tracker .tracker-heading h2 {
   margin: 0 0 12px;
   color: #2b2342;
   font-family: "Outfit", sans-serif;
@@ -227,29 +233,27 @@
   line-height: 1.2;
 }
 
-.exam-dashboard-heading h1 span {
+.assignment-tracker .dot {
   color: #b49ade;
 }
 
-.exam-dashboard-heading p {
+.assignment-tracker .tracker-heading p {
   margin: 0;
   color: #8c8397;
   font-size: 13px;
   line-height: 1.7;
 }
 
-/* =========================================
-   STATISTICS CARDS
-   ========================================= */
+/* STATISTICS CARDS */
 
-.exam-dashboard-stats {
+.assignment-tracker .tracker-stats {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 17px;
   margin-bottom: 27px;
 }
 
-.exam-dashboard-stat {
+.assignment-tracker .tracker-stat {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -260,25 +264,25 @@
   border-radius: 16px;
 }
 
-.exam-dashboard-stat.total {
+.assignment-tracker .tracker-stat.total {
   background: #eee8fa;
 }
 
-.exam-dashboard-stat.upcoming {
+.assignment-tracker .tracker-stat.pending {
   background: #e8f4ee;
 }
 
-.exam-dashboard-stat.past {
+.assignment-tracker .tracker-stat.submitted {
   background: #fff0e5;
 }
 
-.exam-dashboard-stat > span {
+.assignment-tracker .tracker-stat > span {
   color: #5d536c;
   font-size: 12px;
   font-weight: 700;
 }
 
-.exam-dashboard-stat strong {
+.assignment-tracker .tracker-stat strong {
   margin: 10px 0;
   color: #2b2342;
   font-family: "Outfit", sans-serif;
@@ -287,26 +291,28 @@
   line-height: 1;
 }
 
-.exam-dashboard-stat small {
+.assignment-tracker .tracker-stat small {
   color: #827a8b;
   font-size: 11px;
 }
 
-/* =========================================
-   ADD EXAM FORM CARD
-   ========================================= */
+/* FORM CARD */
 
-.exam-dashboard-form-card {
+.assignment-tracker .tracker-form-card {
   margin-bottom: 32px;
   padding: 30px 32px;
-  border: 1px solid var(--exam-border);
+  border: 1px solid var(--tracker-border);
   border-radius: 19px;
   background: #ffffff;
   box-shadow: 0 7px 24px rgba(43, 35, 66, 0.025);
 }
 
-.exam-dashboard-form-card h2,
-.exam-dashboard-list-heading h2 {
+.assignment-tracker .tracker-form-heading {
+  margin-bottom: 25px;
+}
+
+.assignment-tracker .tracker-form-card h3,
+.assignment-tracker .section-heading h2 {
   margin: 0 0 9px;
   color: #2b2342;
   font-family: "Outfit", sans-serif;
@@ -315,32 +321,32 @@
   letter-spacing: -0.5px;
 }
 
-.exam-form-description {
-  margin: 0 0 25px;
+.assignment-tracker .tracker-form-heading p {
+  margin: 0;
   color: #8b8298;
   font-size: 12px;
 }
 
-.exam-dashboard-form {
+.assignment-tracker .tracker-form {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 23px 20px;
 }
 
-.exam-dashboard-field {
+.assignment-tracker .tracker-field {
   display: flex;
   flex-direction: column;
   gap: 10px;
   min-width: 0;
 }
 
-.exam-dashboard-field label {
+.assignment-tracker .tracker-field label {
   color: #51475f;
   font-size: 12px;
   font-weight: 700;
 }
 
-.exam-dashboard-field input {
+.assignment-tracker .tracker-field input {
   width: 100%;
   min-height: 46px;
   padding: 12px 14px;
@@ -354,29 +360,28 @@
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 
-.exam-dashboard-field input:focus {
+.assignment-tracker .tracker-field input:focus {
   border-color: #a98bd4;
   box-shadow: 0 0 0 3px rgba(169, 139, 212, 0.12);
 }
 
-.exam-dashboard-field input::placeholder {
+.assignment-tracker .tracker-field input::placeholder {
   color: #aaa2b3;
 }
 
-/* =========================================
-   FORM BUTTONS
-   ========================================= */
+/* FORM BUTTONS */
 
-.exam-dashboard-actions {
+.assignment-tracker .tracker-form-actions {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 12px;
   grid-column: 1 / -1;
   margin-top: 2px;
 }
 
-.exam-dashboard-actions button,
-.exam-dashboard-item-right button {
+.assignment-tracker .tracker-form-actions button,
+.assignment-tracker .tracker-card-actions button {
   min-height: 42px;
   padding: 11px 18px;
   border: 1px solid #e2dbea;
@@ -388,48 +393,46 @@
   transition: background 0.2s, transform 0.2s;
 }
 
-.exam-dashboard-actions button:hover:not(:disabled),
-.exam-dashboard-item-right button:hover:not(:disabled) {
+.assignment-tracker .tracker-form-actions button:hover:not(:disabled),
+.assignment-tracker .tracker-card-actions button:hover:not(:disabled) {
   transform: translateY(-1px);
 }
 
-.exam-dashboard-actions button:disabled,
-.exam-dashboard-item-right button:disabled {
+.assignment-tracker .tracker-form-actions button:disabled,
+.assignment-tracker .tracker-card-actions button:disabled {
   opacity: 0.55;
   cursor: not-allowed;
 }
 
-.exam-dashboard-primary {
+.assignment-tracker .tracker-primary-btn {
   border-color: #2b2342 !important;
   background: #2b2342;
   color: #ffffff;
 }
 
-.exam-dashboard-primary:hover:not(:disabled) {
+.assignment-tracker .tracker-primary-btn:hover:not(:disabled) {
   background: #48375f;
 }
 
-.exam-dashboard-secondary {
+.assignment-tracker .tracker-secondary-btn {
   background: #ffffff;
   color: #67567c;
 }
 
-.exam-dashboard-secondary:hover:not(:disabled) {
+.assignment-tracker .tracker-secondary-btn:hover:not(:disabled) {
   background: #f2edf8;
 }
 
-/* =========================================
-   EXAM LIST SECTION
-   ========================================= */
+/* ASSIGNMENT LIST */
 
-.exam-dashboard-list-card {
+.assignment-tracker .tracker-list-section {
   padding: 29px 31px;
-  border: 1px solid var(--exam-border);
+  border: 1px solid var(--tracker-border);
   border-radius: 19px;
   background: #ffffff;
 }
 
-.exam-dashboard-list-heading {
+.assignment-tracker .section-heading {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -437,142 +440,151 @@
   margin-bottom: 24px;
 }
 
-.exam-dashboard-list-heading h2 {
+.assignment-tracker .section-heading h2 {
   margin-bottom: 0;
 }
 
-.exam-dashboard-count {
+.assignment-tracker .section-count {
   padding: 8px 13px;
   border-radius: 8px;
   background: #f0e9fa;
   color: #8969b3;
   font-size: 10px;
   font-weight: 800;
+  white-space: nowrap;
 }
 
-/* =========================================
-   EMPTY STATE
-   ========================================= */
+/* EMPTY STATE */
 
-.exam-dashboard-empty {
+.assignment-tracker .tracker-empty {
   padding: 52px 24px;
   border: 1px dashed #dfd4e9;
   border-radius: 14px;
   background: #fcfaff;
+  color: #8b8298;
+  font-size: 13px;
   text-align: center;
 }
 
-.exam-dashboard-empty > span {
+.assignment-tracker .tracker-empty-symbol {
   display: block;
   margin-bottom: 15px;
   color: #ac8bd9;
   font-size: 36px;
 }
 
-.exam-dashboard-empty h3 {
+.assignment-tracker .tracker-empty h3 {
   margin: 0 0 10px;
   color: #2b2342;
   font-family: "Outfit", sans-serif;
   font-size: 19px;
 }
 
-.exam-dashboard-empty p {
+.assignment-tracker .tracker-empty p {
   margin: 0;
   color: #8b8298;
   font-size: 13px;
   line-height: 1.7;
 }
 
-/* =========================================
-   EXAM CARDS
-   ========================================= */
+/* ASSIGNMENT CARDS */
 
-.exam-dashboard-cards {
+.assignment-tracker .tracker-assignment-grid {
   display: flex;
   flex-direction: column;
   gap: 15px;
 }
 
-.exam-dashboard-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 18px;
+.assignment-tracker .tracker-assignment-card {
   padding: 21px;
   border: 1px solid #eee8f2;
   border-radius: 13px;
   background: #fdfcff;
 }
 
-.exam-dashboard-item-main {
-  flex: 1;
-  min-width: 0;
+.assignment-tracker .tracker-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 15px;
 }
 
-.exam-dashboard-item-main h3 {
-  margin: 0 0 10px;
+.assignment-tracker .tracker-card-header h4 {
+  margin: 0;
   color: #2b2342;
   font-family: "Outfit", sans-serif;
   font-size: 17px;
+  font-weight: 700;
 }
 
-.exam-dashboard-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
+.assignment-tracker .tracker-assignment-card p {
+  margin: 8px 0;
   color: #81788d;
   font-size: 12px;
+  line-height: 1.6;
 }
 
-.exam-dashboard-item-right {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
+.assignment-tracker .tracker-assignment-card p strong {
+  color: #51475f;
 }
 
-.exam-dashboard-status {
+.assignment-tracker .tracker-status {
   padding: 8px 12px;
   border-radius: 8px;
   font-size: 10px;
   font-weight: 800;
 }
 
-.exam-dashboard-status.upcoming {
+.assignment-tracker .tracker-status.pending {
+  background: #fff0e5;
+  color: #a96d37;
+}
+
+.assignment-tracker .tracker-status.submitted {
   background: #e2f3e7;
   color: #40865a;
 }
 
-.exam-dashboard-status.past {
-  background: #f0e9fa;
-  color: #8969b3;
+.assignment-tracker .tracker-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
 }
 
-.exam-dashboard-edit {
+.assignment-tracker .tracker-edit-btn {
   background: #ffffff;
   color: #66557a;
 }
 
-.exam-dashboard-edit:hover:not(:disabled) {
+.assignment-tracker .tracker-edit-btn:hover:not(:disabled) {
   background: #f1edf7;
 }
 
-.exam-dashboard-delete {
+.assignment-tracker .tracker-submit-btn {
+  background: #e8f4ee;
+  color: #40865a;
+}
+
+.assignment-tracker .tracker-submit-btn:hover:not(:disabled) {
+  background: #d7eddf;
+}
+
+.assignment-tracker .tracker-delete-btn {
   border-color: #f2d9dd !important;
   background: #fff1f2;
   color: #b45b65;
 }
 
-.exam-dashboard-delete:hover:not(:disabled) {
+.assignment-tracker .tracker-delete-btn:hover:not(:disabled) {
   background: #ffe5e8;
 }
 
-/* =========================================
-   STATUS MESSAGE
-   ========================================= */
+/* ERROR MESSAGE */
 
-.exam-status-banner {
+.assignment-tracker .tracker-error {
   margin-bottom: 20px;
   padding: 15px 18px;
   border: 1px solid #f0cdd2;
@@ -582,100 +594,110 @@
   font-size: 13px;
 }
 
-/* =========================================
-   RESPONSIVE DESIGN
-   ========================================= */
+/* FOOTER */
+
+.assignment-tracker .footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 35px;
+  color: #a39aaa;
+  font-size: 11px;
+}
+
+/* RESPONSIVE DESIGN */
 
 @media (max-width: 1050px) {
-  .exam-sidebar {
+  .assignment-tracker .sidebar {
     width: 200px;
     min-width: 200px;
   }
 
-  .exam-dashboard-content {
+  .assignment-tracker .tracker-content {
     padding: 35px 25px 60px;
   }
 
-  .exam-dashboard-topbar {
+  .assignment-tracker .topbar {
     padding: 0 25px;
   }
 
-  .exam-dashboard-stats {
+  .assignment-tracker .tracker-stats {
     gap: 12px;
   }
 
-  .exam-dashboard-stat {
+  .assignment-tracker .tracker-stat {
     padding: 20px;
   }
 }
 
 @media (max-width: 760px) {
-  .exam-dashboard-layout {
+  .assignment-tracker {
     flex-direction: column;
   }
 
-  .exam-sidebar {
+  .assignment-tracker .sidebar {
     width: 100%;
     min-width: 0;
     min-height: auto;
     padding: 20px;
   }
 
-  .exam-sidebar-brand {
+  .assignment-tracker .brand {
     margin-bottom: 20px;
   }
 
-  .exam-sidebar-nav {
+  .assignment-tracker .navigation {
     flex-direction: row;
   }
 
-  .exam-sidebar-nav button,
-  .exam-sidebar-active {
+  .assignment-tracker .nav-link {
     width: auto;
   }
 
-  .exam-sidebar-footer {
+  .assignment-tracker .sidebar-bottom {
     display: none;
   }
 
-  .exam-dashboard-content {
+  .assignment-tracker .tracker-content {
     padding: 30px 20px 50px;
   }
 
-  .exam-dashboard-topbar {
+  .assignment-tracker .topbar {
     min-height: 60px;
     padding: 0 20px;
   }
 
-  .exam-dashboard-stats {
+  .assignment-tracker .tracker-stats {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .exam-dashboard-form {
+  .assignment-tracker .tracker-form {
     grid-template-columns: 1fr;
   }
 }
 
 @media (max-width: 520px) {
-  .exam-dashboard-heading h1 {
+  .assignment-tracker .tracker-heading h2 {
     font-size: 33px;
   }
 
-  .exam-dashboard-stats {
+  .assignment-tracker .tracker-stats {
     grid-template-columns: 1fr;
   }
 
-  .exam-dashboard-form-card,
-  .exam-dashboard-list-card {
+  .assignment-tracker .tracker-form-card,
+  .assignment-tracker .tracker-list-section {
     padding: 22px 18px;
   }
 
-  .exam-dashboard-topbar {
+  .assignment-tracker .topbar {
     flex-wrap: wrap;
     padding: 12px 18px;
   }
 
-  .exam-dashboard-item-right {
-    width: 100%;
+  .assignment-tracker .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
   }
 }

@@ -1,322 +1,703 @@
-    .assignment-tracker {
-    min-height: 100vh;
-    background: #faf9f7;
-    color: #29243e;
-    font-family: 'DM Sans', sans-serif;
-    text-align: left;
-    }
+/* ASSIGNMENT TRACKER — DASHBOARD */
 
-    .assignment-tracker .tracker-content {
-    max-width: 1450px;
-    margin: auto;
-    padding: 42px 45px;
-    }
+.assignment-tracker {
+  --tracker-purple: #2b2342;
+  --tracker-text: #2d2540;
+  --tracker-muted: #8b8298;
+  --tracker-border: #ece7f0;
 
-    .assignment-tracker .tracker-heading {
-    margin-bottom: 30px;
-    }
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  background: #faf9f7;
+  color: var(--tracker-text);
+  font-family: "DM Sans", sans-serif;
+  text-align: left;
+  box-sizing: border-box;
+}
 
-    .assignment-tracker .tracker-heading h2 {
-    font-family: 'Outfit', sans-serif;
-    font-size: 36px;
-    font-weight: 700;
-    letter-spacing: -1px;
-    margin: 9px 0;
-    }
+.assignment-tracker *,
+.assignment-tracker *::before,
+.assignment-tracker *::after {
+  box-sizing: border-box;
+}
 
-    .assignment-tracker .tracker-heading p {
-    color: #777181;
-    font-size: 14px;
-    margin: 0;
-    }
+/* SIDEBAR */
 
-    .tracker-stats {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 18px;
-    margin-bottom: 28px;
-    }
+.assignment-tracker .sidebar {
+  display: flex;
+  flex-direction: column;
+  width: 220px;
+  min-width: 220px;
+  min-height: 100vh;
+  padding: 30px 20px;
+  background: #2b2342;
+  color: #ffffff;
+}
 
-    .tracker-stat {
-    border-radius: 18px;
-    padding: 24px;
-    transition: transform 0.2s;
-    }
+.assignment-tracker .brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 65px;
+}
 
-    .tracker-stat:hover {
-    transform: translateY(-3px);
-    }
+.assignment-tracker .brand-symbol {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: #c4abeb;
+  color: #2b2342;
+  font-size: 23px;
+}
 
-    .tracker-stat.total {
-    background: #eee5fa;
-    }
+.assignment-tracker .brand h1 {
+  margin: 0;
+  color: #ffffff;
+  font-family: "Outfit", sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
 
-    .tracker-stat.pending {
-    background: #fcf0d5;
-    }
+.assignment-tracker .brand span {
+  display: block;
+  margin-top: 5px;
+  color: #bcaed0;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
 
-    .tracker-stat.submitted {
-    background: #e2f3e9;
-    }
+.assignment-tracker .sidebar-heading {
+  margin: 0 0 16px 12px;
+  color: #a99abb;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+}
 
-    .tracker-stat span {
-    display: block;
-    font-size: 13px;
-    color: #655474;
-    font-weight: 600;
-    }
+.assignment-tracker .navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
 
-    .tracker-stat strong {
-    display: block;
-    font-family: 'Outfit', sans-serif;
-    font-size: 36px;
-    margin-top: 10px;
-    }
+.assignment-tracker .nav-link {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 45px;
+  padding: 12px 15px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: #d3c8e1;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+  text-decoration: none;
+  transition: background 0.2s;
+}
 
-    .tracker-form-card {
-    background: white;
-    border: 1px solid #eeebf1;
-    border-radius: 18px;
-    padding: 28px;
-    margin-bottom: 35px;
-    }
+.assignment-tracker .nav-link:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
 
-    .tracker-form-card h3,
-    .tracker-list-heading {
-    font-family: 'Outfit', sans-serif;
-    font-size: 24px;
-    margin: 0 0 20px;
-    }
+.assignment-tracker .nav-link.active {
+  background: #4a3a68;
+  color: #ffffff;
+}
 
-    .tracker-form {
-    display: grid;
-    grid-template-columns: 1.5fr 1fr 1fr;
-    gap: 16px;
-    align-items: end;
-    }
+.assignment-tracker .sidebar-bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  margin-top: auto;
+  padding: 23px 14px;
+  border-radius: 15px;
+  background: #403257;
+  text-align: center;
+}
 
-    .tracker-field {
-    display: flex;
+.assignment-tracker .sidebar-illustration {
+  color: #c6a8f3;
+  font-size: 30px;
+}
+
+.assignment-tracker .sidebar-bottom p {
+  margin: 0;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.assignment-tracker .sidebar-bottom > span {
+  color: #c1b0d9;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+/* MAIN CONTENT */
+
+.assignment-tracker .main-content {
+  flex: 1;
+  min-width: 0;
+  background: #faf9f7;
+}
+
+.assignment-tracker .topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  min-height: 68px;
+  padding: 0 38px;
+  border-bottom: 1px solid #eee9ef;
+  background: #ffffff;
+}
+
+.assignment-tracker .breadcrumb {
+  color: #99909f;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.assignment-tracker .breadcrumb span {
+  margin: 0 8px;
+  color: #b8afc2;
+}
+
+.assignment-tracker .tracker-back-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 16px;
+  border: 1px solid #e9e1ef;
+  border-radius: 10px;
+  background: #f0e9fa;
+  color: #665084;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.assignment-tracker .tracker-back-btn:hover {
+  background: #e5d8f5;
+}
+
+.assignment-tracker .tracker-content {
+  width: min(1160px, 100%);
+  margin: 0 auto;
+  padding: 44px 38px 75px;
+}
+
+/* PAGE HEADING */
+
+.assignment-tracker .tracker-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 29px;
+}
+
+.assignment-tracker .eyebrow {
+  display: block;
+  margin-bottom: 12px;
+  color: #9a7bbb;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.assignment-tracker .tracker-heading h2 {
+  margin: 0 0 12px;
+  color: #2b2342;
+  font-family: "Outfit", sans-serif;
+  font-size: clamp(35px, 4vw, 43px);
+  font-weight: 700;
+  letter-spacing: -1.5px;
+  line-height: 1.2;
+}
+
+.assignment-tracker .dot {
+  color: #b49ade;
+}
+
+.assignment-tracker .tracker-heading p {
+  margin: 0;
+  color: #8c8397;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* STATISTICS CARDS */
+
+.assignment-tracker .tracker-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 17px;
+  margin-bottom: 27px;
+}
+
+.assignment-tracker .tracker-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  min-height: 143px;
+  padding: 23px 25px;
+  border: 1px solid rgba(43, 35, 66, 0.03);
+  border-radius: 16px;
+}
+
+.assignment-tracker .tracker-stat.total {
+  background: #eee8fa;
+}
+
+.assignment-tracker .tracker-stat.pending {
+  background: #e8f4ee;
+}
+
+.assignment-tracker .tracker-stat.submitted {
+  background: #fff0e5;
+}
+
+.assignment-tracker .tracker-stat > span {
+  color: #5d536c;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.assignment-tracker .tracker-stat strong {
+  margin: 10px 0;
+  color: #2b2342;
+  font-family: "Outfit", sans-serif;
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.assignment-tracker .tracker-stat small {
+  color: #827a8b;
+  font-size: 11px;
+}
+
+/* FORM CARD */
+
+.assignment-tracker .tracker-form-card {
+  margin-bottom: 32px;
+  padding: 30px 32px;
+  border: 1px solid var(--tracker-border);
+  border-radius: 19px;
+  background: #ffffff;
+  box-shadow: 0 7px 24px rgba(43, 35, 66, 0.025);
+}
+
+.assignment-tracker .tracker-form-heading {
+  margin-bottom: 25px;
+}
+
+.assignment-tracker .tracker-form-card h3,
+.assignment-tracker .section-heading h2 {
+  margin: 0 0 9px;
+  color: #2b2342;
+  font-family: "Outfit", sans-serif;
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.assignment-tracker .tracker-form-heading p {
+  margin: 0;
+  color: #8b8298;
+  font-size: 12px;
+}
+
+.assignment-tracker .tracker-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 23px 20px;
+}
+
+.assignment-tracker .tracker-field {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.assignment-tracker .tracker-field label {
+  color: #51475f;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.assignment-tracker .tracker-field input {
+  width: 100%;
+  min-height: 46px;
+  padding: 12px 14px;
+  border: 1px solid #e5dfeb;
+  border-radius: 10px;
+  outline: none;
+  background: #faf9fb;
+  color: #30283d;
+  font-family: inherit;
+  font-size: 13px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.assignment-tracker .tracker-field input:focus {
+  border-color: #a98bd4;
+  box-shadow: 0 0 0 3px rgba(169, 139, 212, 0.12);
+}
+
+.assignment-tracker .tracker-field input::placeholder {
+  color: #aaa2b3;
+}
+
+/* FORM BUTTONS */
+
+.assignment-tracker .tracker-form-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  grid-column: 1 / -1;
+  margin-top: 2px;
+}
+
+.assignment-tracker .tracker-form-actions button,
+.assignment-tracker .tracker-card-actions button {
+  min-height: 42px;
+  padding: 11px 18px;
+  border: 1px solid #e2dbea;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.assignment-tracker .tracker-form-actions button:hover:not(:disabled),
+.assignment-tracker .tracker-card-actions button:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.assignment-tracker .tracker-form-actions button:disabled,
+.assignment-tracker .tracker-card-actions button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.assignment-tracker .tracker-primary-btn {
+  border-color: #2b2342 !important;
+  background: #2b2342;
+  color: #ffffff;
+}
+
+.assignment-tracker .tracker-primary-btn:hover:not(:disabled) {
+  background: #48375f;
+}
+
+.assignment-tracker .tracker-secondary-btn {
+  background: #ffffff;
+  color: #67567c;
+}
+
+.assignment-tracker .tracker-secondary-btn:hover:not(:disabled) {
+  background: #f2edf8;
+}
+
+/* ASSIGNMENT LIST */
+
+.assignment-tracker .tracker-list-section {
+  padding: 29px 31px;
+  border: 1px solid var(--tracker-border);
+  border-radius: 19px;
+  background: #ffffff;
+}
+
+.assignment-tracker .section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.assignment-tracker .section-heading h2 {
+  margin-bottom: 0;
+}
+
+.assignment-tracker .section-count {
+  padding: 8px 13px;
+  border-radius: 8px;
+  background: #f0e9fa;
+  color: #8969b3;
+  font-size: 10px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* EMPTY STATE */
+
+.assignment-tracker .tracker-empty {
+  padding: 52px 24px;
+  border: 1px dashed #dfd4e9;
+  border-radius: 14px;
+  background: #fcfaff;
+  color: #8b8298;
+  font-size: 13px;
+  text-align: center;
+}
+
+.assignment-tracker .tracker-empty-symbol {
+  display: block;
+  margin-bottom: 15px;
+  color: #ac8bd9;
+  font-size: 36px;
+}
+
+.assignment-tracker .tracker-empty h3 {
+  margin: 0 0 10px;
+  color: #2b2342;
+  font-family: "Outfit", sans-serif;
+  font-size: 19px;
+}
+
+.assignment-tracker .tracker-empty p {
+  margin: 0;
+  color: #8b8298;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* ASSIGNMENT CARDS */
+
+.assignment-tracker .tracker-assignment-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.assignment-tracker .tracker-assignment-card {
+  padding: 21px;
+  border: 1px solid #eee8f2;
+  border-radius: 13px;
+  background: #fdfcff;
+}
+
+.assignment-tracker .tracker-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+.assignment-tracker .tracker-card-header h4 {
+  margin: 0;
+  color: #2b2342;
+  font-family: "Outfit", sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.assignment-tracker .tracker-assignment-card p {
+  margin: 8px 0;
+  color: #81788d;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.assignment-tracker .tracker-assignment-card p strong {
+  color: #51475f;
+}
+
+.assignment-tracker .tracker-status {
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.assignment-tracker .tracker-status.pending {
+  background: #fff0e5;
+  color: #a96d37;
+}
+
+.assignment-tracker .tracker-status.submitted {
+  background: #e2f3e7;
+  color: #40865a;
+}
+
+.assignment-tracker .tracker-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.assignment-tracker .tracker-edit-btn {
+  background: #ffffff;
+  color: #66557a;
+}
+
+.assignment-tracker .tracker-edit-btn:hover:not(:disabled) {
+  background: #f1edf7;
+}
+
+.assignment-tracker .tracker-submit-btn {
+  background: #e8f4ee;
+  color: #40865a;
+}
+
+.assignment-tracker .tracker-submit-btn:hover:not(:disabled) {
+  background: #d7eddf;
+}
+
+.assignment-tracker .tracker-delete-btn {
+  border-color: #f2d9dd !important;
+  background: #fff1f2;
+  color: #b45b65;
+}
+
+.assignment-tracker .tracker-delete-btn:hover:not(:disabled) {
+  background: #ffe5e8;
+}
+
+/* ERROR MESSAGE */
+
+.assignment-tracker .tracker-error {
+  margin-bottom: 20px;
+  padding: 15px 18px;
+  border: 1px solid #f0cdd2;
+  border-radius: 11px;
+  background: #fff1f2;
+  color: #a34753;
+  font-size: 13px;
+}
+
+/* FOOTER */
+
+.assignment-tracker .footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 35px;
+  color: #a39aaa;
+  font-size: 11px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1050px) {
+  .assignment-tracker .sidebar {
+    width: 200px;
+    min-width: 200px;
+  }
+
+  .assignment-tracker .tracker-content {
+    padding: 35px 25px 60px;
+  }
+
+  .assignment-tracker .topbar {
+    padding: 0 25px;
+  }
+
+  .assignment-tracker .tracker-stats {
+    gap: 12px;
+  }
+
+  .assignment-tracker .tracker-stat {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 760px) {
+  .assignment-tracker {
     flex-direction: column;
-    gap: 8px;
-    }
+  }
 
-    .tracker-field label {
-    font-size: 13px;
-    font-weight: 700;
-    color: #655474;
-    }
-
-    .assignment-tracker input {
+  .assignment-tracker .sidebar {
     width: 100%;
     min-width: 0;
-    padding: 13px 15px;
-    border: 1px solid #e1dce9;
-    border-radius: 10px;
-    background: #faf9f7;
-    color: #29243e;
-    font-family: inherit;
-    font-size: 14px;
-    outline: none;
-    transition: border-color 0.2s, box-shadow 0.2s;
-    }
+    min-height: auto;
+    padding: 20px;
+  }
 
-    .assignment-tracker input:focus {
-    border-color: #ac8de3;
-    box-shadow: 0 0 0 3px #eee5fa;
-    }
-
-    .assignment-tracker button {
-    border: none;
-    border-radius: 10px;
-    padding: 12px 18px;
-    font-family: inherit;
-    font-size: 13px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: background 0.2s, transform 0.2s;
-    }
-
-    .assignment-tracker button:hover {
-    transform: translateY(-2px);
-    }
-
-    .assignment-tracker button:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
-    transform: none;
-    }
-
-    .assignment-tracker button:focus-visible {
-    outline: 3px solid #ac8de3;
-    outline-offset: 3px;
-    }
-
-    .tracker-primary-btn {
-    background: #34264e;
-    color: white;
-    }
-
-    .tracker-primary-btn:hover {
-    background: #574078;
-    }
-
-    .tracker-secondary-btn {
-    background: #eee5fa;
-    color: #6545a4;
-    }
-
-    .tracker-form-actions {
-    grid-column: 1 / -1;
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-    }
-
-    .tracker-assignment-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px;
-    }
-
-    .tracker-assignment-card {
-    background: white;
-    border: 1px solid #eeebf1;
-    border-radius: 18px;
-    padding: 24px;
-    transition: transform 0.2s, box-shadow 0.2s;
-    overflow-wrap: anywhere;
-    }
-
-    .tracker-assignment-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 10px 25px rgba(50, 35, 75, 0.08);
-    }
-
-    .tracker-card-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 12px;
-    }
-
-    .tracker-assignment-card h4 {
-    font-family: 'Outfit', sans-serif;
-    font-size: 21px;
-    margin: 0 0 12px;
-    }
-
-    .tracker-assignment-card p {
-    font-size: 13px;
-    color: #777181;
-    margin: 8px 0;
-    }
-
-    .tracker-status {
-    display: inline-block;
-    border-radius: 20px;
-    padding: 7px 12px;
-    font-size: 11px;
-    font-weight: 700;
-    white-space: nowrap;
-    }
-
-    .tracker-status.pending {
-    background: #fcf0d5;
-    color: #916b24;
-    }
-
-    .tracker-status.submitted {
-    background: #e2f3e9;
-    color: #397950;
-    }
-
-    .tracker-card-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    border-top: 1px solid #eeebf1;
-    padding-top: 16px;
-    margin-top: 20px;
-    }
-
-    .tracker-edit-btn {
-    background: #eee5fa;
-    color: #6545a4;
-    }
-
-    .tracker-submit-btn {
-    background: #e2f3e9;
-    color: #397950;
-    }
-
-    .tracker-delete-btn {
-    background: #f9e5ed;
-    color: #a33d58;
-    }
-
-    .tracker-empty {
-    background: white;
-    border: 1px dashed #d8c6f4;
-    border-radius: 18px;
-    padding: 45px 20px;
-    text-align: center;
-    color: #898292;
-    }
-
-    .tracker-empty-symbol {
-    display: block;
-    color: #ac8de3;
-    font-size: 40px;
-    margin-bottom: 12px;
-    }
-
-    .tracker-error {
-    background: #f9e5ed;
-    color: #a33d58;
-    padding: 14px 18px;
-    border-radius: 10px;
+  .assignment-tracker .brand {
     margin-bottom: 20px;
-    font-size: 14px;
-    }
+  }
 
-    .tracker-back-btn {
-    background: #eee5fa;
-    color: #6545a4;
-    }
+  .assignment-tracker .navigation {
+    flex-direction: row;
+  }
 
-    @media (max-width: 1100px) {
-    .assignment-tracker .tracker-content {
-        padding: 30px 25px;
-    }
+  .assignment-tracker .nav-link {
+    width: auto;
+  }
 
-    .tracker-form {
-        grid-template-columns: 1fr 1fr;
-    }
-    }
+  .assignment-tracker .sidebar-bottom {
+    display: none;
+  }
 
-    @media (max-width: 700px) {
-    .assignment-tracker .tracker-content {
-        padding: 25px 18px;
-    }
+  .assignment-tracker .tracker-content {
+    padding: 30px 20px 50px;
+  }
 
-    .tracker-stats,
-    .tracker-form,
-    .tracker-assignment-grid {
-        grid-template-columns: 1fr;
-    }
+  .assignment-tracker .topbar {
+    min-height: 60px;
+    padding: 0 20px;
+  }
 
-    .assignment-tracker .tracker-heading h2 {
-        font-size: 29px;
-    }
+  .assignment-tracker .tracker-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 
-    .tracker-form-card {
-        padding: 20px;
-    }
-    }
+  .assignment-tracker .tracker-form {
+    grid-template-columns: 1fr;
+  }
+}
 
-    @media (prefers-reduced-motion: reduce) {
-    .assignment-tracker * {
-        transition: none !important;
-    }
-    }
+@media (max-width: 520px) {
+  .assignment-tracker .tracker-heading h2 {
+    font-size: 33px;
+  }
+
+  .assignment-tracker .tracker-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .assignment-tracker .tracker-form-card,
+  .assignment-tracker .tracker-list-section {
+    padding: 22px 18px;
+  }
+
+  .assignment-tracker .topbar {
+    flex-wrap: wrap;
+    padding: 12px 18px;
+  }
+
+  .assignment-tracker .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

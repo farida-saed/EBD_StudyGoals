@@ -10,8 +10,8 @@ async function requestTasks(path = "", options = {}) {
     ...options,
     headers: {
       Authorization: `Bearer ${localStorage.getItem("token")}`,
-      ...(options.body ? { "Content-Type": "application/json" } : {})
-    }
+      ...(options.body ? { "Content-Type": "application/json" } : {}),
+    },
   });
 
   if (response.status === 401) {
@@ -89,8 +89,8 @@ export default function TaskManager() {
           method: editingId ? "PUT" : "POST",
           body: JSON.stringify({
             title,
-            dueDate: form.dueDate || null
-          })
+            dueDate: form.dueDate || null,
+          }),
         }
       );
 
@@ -111,7 +111,7 @@ export default function TaskManager() {
 
     setForm({
       title: task.title,
-      dueDate: task.dueDate?.slice(0, 10) || ""
+      dueDate: task.dueDate?.slice(0, 10) || "",
     });
   }
 
@@ -120,8 +120,8 @@ export default function TaskManager() {
       const updated = await requestTasks(`/${task._id}`, {
         method: "PUT",
         body: JSON.stringify({
-          completed: !task.completed
-        })
+          completed: !task.completed,
+        }),
       });
 
       setTasks((current) =>
@@ -135,7 +135,7 @@ export default function TaskManager() {
   function removeTask(id) {
     runAction(async () => {
       await requestTasks(`/${id}`, {
-        method: "DELETE"
+        method: "DELETE",
       });
 
       setTasks((current) =>
@@ -176,7 +176,7 @@ export default function TaskManager() {
 
         <nav aria-label="Task navigation">
 
-          <Link to="/" className="task-nav-link">
+          <Link to="/dashboard" className="task-nav-link">
             Overview
           </Link>
 
@@ -206,7 +206,7 @@ export default function TaskManager() {
             Workspace &nbsp; / &nbsp; My Tasks
           </span>
 
-          <Link to="/">
+          <Link to="/dashboard">
             Back to Overview
           </Link>
 
@@ -306,7 +306,7 @@ export default function TaskManager() {
                     onChange={(event) =>
                       setForm({
                         ...form,
-                        title: event.target.value
+                        title: event.target.value,
                       })
                     }
                   />
@@ -321,7 +321,7 @@ export default function TaskManager() {
                     onChange={(event) =>
                       setForm({
                         ...form,
-                        dueDate: event.target.value
+                        dueDate: event.target.value,
                       })
                     }
                   />
